@@ -12,7 +12,7 @@ export function pageMeta(
   const path = pathname.endsWith("/") ? pathname : `${pathname}/` // GitHub Pages serves folders with a trailing slash
   const lang = langFromPath(path)
   const isHome = path === "/" || path === "/en/"
-  const fullTitle = isHome ? `${siteName[lang]} | ${title[lang]}` : `${title[lang]} | ${siteName[lang]}`
+  const fullTitle = isHome ? title[lang] : `${title[lang]} | ${siteName[lang]}`
   const url = SITE_URL + path
   const tags: MetaDescriptor[] = [
     { title: fullTitle },

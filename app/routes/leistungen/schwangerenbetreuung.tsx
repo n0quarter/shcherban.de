@@ -1,17 +1,15 @@
 import { ServicePage } from "~/components/service-page"
 import { useLang } from "~/lib/i18n"
 import { pageMeta } from "~/lib/seo"
+import { services } from "~/lib/services"
 import type { Route } from "./+types/schwangerenbetreuung"
 
-const title = { de: "Schwangerenbetreuung", en: "Pregnancy care" }
-const description = {
-  de: "Schwangerschaftsbetreuung nach den Mutterschafts-Richtlinien in Friedrichshain: Vorsorgeuntersuchungen, Ultraschall, CTG und Geburtsvorbereitung.",
-  en: "Pregnancy care in Friedrichshain following the German maternity guidelines: antenatal check-ups, ultrasound scans, CTG and preparation for birth.",
-}
+const { title, teaser } = services["schwangerenbetreuung"]
 
-export const meta = ({ location }: Route.MetaArgs) => pageMeta(location.pathname, title, description)
+export const meta = ({ location }: Route.MetaArgs) =>
+  pageMeta(location.pathname, title, teaser)
 
-export default function Schwangerenbetreuung() {
+export default function Pregnancy() {
   const lang = useLang()
   return (
     <ServicePage title={title[lang]} image="/images/praxis-28.jpg">
@@ -23,56 +21,42 @@ export default function Schwangerenbetreuung() {
 function German() {
   return (
     <>
-      <h2>Schwangerschaftsbetreuung nach den Mutterschafts-Richtlinien</h2>
-
-      <h3>Erstuntersuchung</h3>
-      <ul>
-        <li>Vollständige Anamnese inklusive Familienanamnese</li>
-        <li>Körperliche Untersuchung</li>
-        <li>Blutuntersuchung: Blutgruppe, Rhesusfaktor, Eisenwerte, etc.</li>
-        <li>Urinuntersuchung: Eiweiß, Zucker, Keime</li>
-        <li>Ultraschall zur Bestätigung der Schwangerschaft</li>
-      </ul>
-
-      <h3>Folgeuntersuchungen</h3>
-      <p>Alle vier Wochen (bis zur 32. SSW)</p>
-      <ul>
-        <li>Gewichtskontrolle</li>
-        <li>Blutdruckmessung</li>
-        <li>Urinuntersuchung: Eiweiß, Zucker</li>
-        <li>Überwachung der kindlichen Herztöne</li>
-      </ul>
-      <p>Ab der 32. SSW alle zwei Wochen</p>
-      <ul>
-        <li>Wie bei den vierwöchigen Untersuchungen</li>
-        <li>CTG-Kontrolle</li>
-        <li>Zunehmende Überwachung der kindlichen Entwicklung und Wachstums</li>
-      </ul>
-
-      <h3>Spezielle Tests und Untersuchungen</h3>
-      <ul>
-        <li>Ersttrimesterscreening (9.-14. SSW)</li>
-        <li>Organscreening (19.-22. SSW)</li>
-        <li>Glukosetoleranztest (24.-28. SSW)</li>
-        <li>Anti-D-Prophylaxe bei Rhesus-negativen Frauen (28. SSW und nach der Geburt)</li>
-        <li>Pertussisimpfung (Keuchhusten) ca. in der 30. SSW</li>
-        <li>Cervixmessung mittels Ultraschall</li>
-      </ul>
-
-      <h3>Bei Risikoschwangerschaften</h3>
-      <ul>
-        <li>Weitere spezielle Ultraschalluntersuchungen</li>
-        <li>Doppler-Ultraschall zur Überprüfung der Durchblutung</li>
-        <li>engmaschigere Überwachung</li>
-      </ul>
-
-      <h3>Geburtsvorbereitung und Abschlussuntersuchung</h3>
-      <ul>
-        <li>Geburtsvorbereitungskurse</li>
-        <li>Abschließende Untersuchung und Beratung zur Geburt</li>
-        <li>Überprüfung des Geburtskanals und des Muttermundes</li>
-        <li>Festlegung des Geburtsortes und ggf. des Geburtstermins</li>
-      </ul>
+      <p>
+        Vom positiven Schwangerschaftstest bis zur Geburt begleiten wir Sie
+        persönlich. In unserer Praxis erhalten Sie alle regulären
+        Vorsorgeuntersuchungen nach den Mutterschafts-Richtlinien.
+      </p>
+      <h2>Der erste Termin</h2>
+      <p>
+        Wir sprechen über Ihre Gesundheit, frühere Schwangerschaften und
+        Erkrankungen in Ihrer Familie. Zu den ersten Untersuchungen gehören
+        Blut- und Urintests. Dabei bestimmen wir unter anderem Ihre Blutgruppe
+        und den Rhesusfaktor.
+      </p>
+      <p>
+        Wir tragen die Ergebnisse in Ihren Mutterpass ein und erklären Ihnen,
+        wann die nächsten Untersuchungen anstehen. Bringen Sie den Mutterpass
+        bitte zu jedem weiteren Termin mit.
+      </p>
+      <h2>Wie geht es in der Schwangerschaft weiter?</h2>
+      <p>
+        Bei den Vorsorgeterminen kontrollieren wir regelmäßig Ihren Blutdruck
+        und Ihr Gewicht. Wir verfolgen, wie Ihr Kind wächst, und achten im
+        Verlauf der Schwangerschaft auf seine Herztöne.
+      </p>
+      <p>
+        Zur regulären Vorsorge gehören drei Basis-Ultraschalluntersuchungen. Wir
+        besprechen auch mit Ihnen, wann der Test auf Schwangerschaftsdiabetes
+        angeboten wird und welche Fragen Sie dazu haben.
+      </p>
+      <p>
+        Wenn ein Befund weitere Kontrollen erfordert, erklären wir Ihnen den
+        Grund und planen die nächsten Schritte mit Ihnen.
+      </p>
+      <p className="rounded-2xl bg-tint p-4 font-medium text-ink">
+        Ergänzend zur regulären Vorsorge bieten wir ausgewählte Labor- und
+        Ultraschalluntersuchungen als Selbstzahlerleistungen an.
+      </p>
     </>
   )
 }
@@ -80,56 +64,40 @@ function German() {
 function English() {
   return (
     <>
-      <h2>Pregnancy care in line with the German maternity guidelines</h2>
-
-      <h3>First examination</h3>
-      <ul>
-        <li>Full medical history, including family history</li>
-        <li>Physical examination</li>
-        <li>Blood tests: blood group, rhesus factor, iron levels, etc.</li>
-        <li>Urine test: protein, sugar, bacteria</li>
-        <li>Ultrasound scan to confirm the pregnancy</li>
-      </ul>
-
-      <h3>Follow-up examinations</h3>
-      <p>Every four weeks (up to week 32 of pregnancy)</p>
-      <ul>
-        <li>Weight check</li>
-        <li>Blood pressure measurement</li>
-        <li>Urine test: protein, sugar</li>
-        <li>Monitoring of the baby's heartbeat</li>
-      </ul>
-      <p>Every two weeks from week 32</p>
-      <ul>
-        <li>As in the four-weekly check-ups</li>
-        <li>CTG monitoring</li>
-        <li>Increasingly close monitoring of the baby's development and growth</li>
-      </ul>
-
-      <h3>Special tests and examinations</h3>
-      <ul>
-        <li>First-trimester screening (weeks 9–14)</li>
-        <li>Anomaly scan (weeks 19–22)</li>
-        <li>Glucose tolerance test (weeks 24–28)</li>
-        <li>Anti-D prophylaxis for rhesus-negative women (week 28 and after birth)</li>
-        <li>Pertussis (whooping cough) vaccination at around week 30</li>
-        <li>Cervical length measurement by ultrasound</li>
-      </ul>
-
-      <h3>For high-risk pregnancies</h3>
-      <ul>
-        <li>Additional specialised ultrasound scans</li>
-        <li>Doppler ultrasound to check blood flow</li>
-        <li>More frequent monitoring</li>
-      </ul>
-
-      <h3>Birth preparation and final examination</h3>
-      <ul>
-        <li>Antenatal classes</li>
-        <li>Final examination and advice on the birth</li>
-        <li>Examination of the birth canal and the cervix</li>
-        <li>Choosing the place of birth and, if applicable, the delivery date</li>
-      </ul>
+      <p>
+        From your first positive pregnancy test through to birth, we provide all
+        routine antenatal examinations covered by the German maternity care
+        guidelines.
+      </p>
+      <h2>Your first appointment</h2>
+      <p>
+        We discuss your health, previous pregnancies and family medical history.
+        Early checks include blood and urine tests to find out, among other
+        things, your blood group and rhesus status.
+      </p>
+      <p>
+        We record the results in your maternity record (Mutterpass) and explain
+        when your next appointments are due. Please bring this record to each
+        visit.
+      </p>
+      <h2>What happens as your pregnancy progresses?</h2>
+      <p>
+        We regularly check your blood pressure and weight, monitor your baby’s
+        growth and listen to their heartbeat as the pregnancy progresses.
+      </p>
+      <p>
+        Routine antenatal care includes three basic ultrasound scans. We also
+        explain when screening for gestational diabetes is offered and answer
+        your questions.
+      </p>
+      <p>
+        If a finding requires further checks, we explain why and plan the next
+        steps with you.
+      </p>
+      <p className="rounded-2xl bg-tint p-4 font-medium text-ink">
+        Selected additional laboratory tests and ultrasound scans are available
+        on a self-pay basis.
+      </p>
     </>
   )
 }

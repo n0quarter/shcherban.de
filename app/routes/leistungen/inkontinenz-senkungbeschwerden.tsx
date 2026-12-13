@@ -1,17 +1,15 @@
 import { ServicePage } from "~/components/service-page"
 import { useLang } from "~/lib/i18n"
 import { pageMeta } from "~/lib/seo"
+import { services } from "~/lib/services"
 import type { Route } from "./+types/inkontinenz-senkungbeschwerden"
 
-const title = { de: "Inkontinenz, Senkungsbeschwerden", en: "Incontinence and pelvic organ prolapse" }
-const description = {
-  de: "Diskrete Sprechstunde für Inkontinenz und Senkungsbeschwerden in Friedrichshain: Anamnese, Ultraschall, Beckenbodentraining, Pessare und Therapieberatung.",
-  en: "Discreet consultations for incontinence and pelvic organ prolapse in Friedrichshain: assessment, ultrasound, pelvic floor training, pessaries and treatment advice.",
-}
+const { title, teaser } = services["inkontinenz-senkungbeschwerden"]
 
-export const meta = ({ location }: Route.MetaArgs) => pageMeta(location.pathname, title, description)
+export const meta = ({ location }: Route.MetaArgs) =>
+  pageMeta(location.pathname, title, teaser)
 
-export default function InkontinenzSenkungbeschwerden() {
+export default function Bladder() {
   const lang = useLang()
   return (
     <ServicePage title={title[lang]}>
@@ -23,51 +21,35 @@ export default function InkontinenzSenkungbeschwerden() {
 function German() {
   return (
     <>
-      <h2>Inkontinenz- und Senkungsbeschwerden-Sprechstunde: Wir sind für Sie da</h2>
-
-      <h3>Was ist die Inkontinenz- und Senkungsbeschwerden-Sprechstunde?</h3>
+      <p>Verlieren Sie ungewollt Urin oder spüren Sie Druck nach unten?</p>
       <p>
-        Inkontinenz und Senkungsbeschwerden sind weit verbreitet und können in verschiedenen Lebensphasen auftreten, etwa
-        nach einer Geburt oder im fortgeschrittenen Alter. In unserer Praxis bieten wir eine diskrete und fachkundige
-        Beratung und Behandlung dieser sensiblen Themen an.
+        Manchmal passiert es beim Husten, Lachen oder Sport. Andere Frauen
+        verspüren ganz plötzlich so starken Harndrang, dass sie die Toilette
+        kaum rechtzeitig erreichen. Auch ein Fremdkörpergefühl in der Scheide
+        oder der Eindruck, die Blase werde nicht ganz leer, kann ein Grund für
+        einen Termin sein.
       </p>
-
-      <h3>Was erwartet Sie?</h3>
+      <h2>Wie lassen sich die Beschwerden einordnen?</h2>
       <p>
-        <strong>Anamnese und Erstgespräch</strong>
-        <br />
-        Zu Beginn führe ich eine ausführliche Anamnese durch, um Ihre Symptome und Ihre medizinische Vorgeschichte zu
-        verstehen.
-      </p>
-      <p>
-        <strong>Diagnostische Maßnahmen</strong>
-        <br />
-        Je nach Bedarf können Untersuchungen wie Ultraschall oder weitere spezielle Tests durchgeführt werden.
+        Wir fragen, wann die Beschwerden auftreten und was Sie im Alltag
+        besonders einschränkt. Bei einer gynäkologischen Untersuchung können wir
+        zum Beispiel feststellen, ob sich die Gebärmutter oder die Scheidenwände
+        gesenkt haben.
       </p>
       <p>
-        <strong>Individuelle Beratung und Therapieoptionen</strong>
-        <br />
-        Ich bespreche mit Ihnen die verschiedenen Behandlungsmöglichkeiten, die von Beckenbodentraining über Medikamente
-        und verschiedene Pessare, die individuell angepasst werden können, bis hin zu chirurgischen Eingriffen reichen
-        können.
+        Wir klären Ihre Beschwerden ab und beraten Sie zu den
+        Behandlungsmöglichkeiten bei Blasenschwäche oder einer Senkung.
+      </p>
+      <h2>Welche Behandlung passt zu mir?</h2>
+      <p>
+        Je nach Ursache können gezieltes Beckenbodentraining oder Medikamente
+        helfen. Bei einer Senkung kann auch ein Pessar infrage kommen. Das ist
+        eine Stütze, die in die Scheide eingesetzt wird.
       </p>
       <p>
-        <strong>Weiterleitung bei Bedarf</strong>
-        <br />
-        In bestimmten Fällen kann eine Überweisung zu spezialisierten Ärzten erforderlich sein. Ich stehe Ihnen bei diesem
-        Prozess beratend zur Seite.
-      </p>
-
-      <h3>Wer kann teilnehmen?</h3>
-      <p>
-        Die Sprechstunde ist offen für alle, die unter Inkontinenz oder Senkungsbeschwerden leiden, unabhängig von Alter
-        oder Lebensphase.
-      </p>
-
-      <h3>Terminvereinbarung</h3>
-      <p>
-        Bitte kontaktieren Sie uns, um einen Termin zu vereinbaren. Ich nehme mir ausreichend Zeit, um in einer angenehmen
-        Atmosphäre all Ihre Fragen zu beantworten und einen individuellen Behandlungsplan zu entwickeln.
+        Wir besprechen mit Ihnen, woran Sie eine Besserung im Alltag erkennen
+        können und wann eine weitere Abklärung in einer spezialisierten
+        Sprechstunde sinnvoll ist.
       </p>
     </>
   )
@@ -76,50 +58,28 @@ function German() {
 function English() {
   return (
     <>
-      <h2>Incontinence and pelvic organ prolapse clinic: we are here for you</h2>
-
-      <h3>What is the incontinence and prolapse clinic?</h3>
+      <p>Do you leak urine or feel a dragging sensation in your pelvis?</p>
       <p>
-        Incontinence and pelvic organ prolapse are common and can occur at different stages of life, for example after
-        childbirth or in later life. At our practice we offer discreet, expert advice and treatment for these sensitive
-        issues.
+        Some people notice leakage when coughing, laughing or exercising. Others
+        feel such a sudden urge to urinate that they struggle to reach the
+        toilet in time. You may also feel a bulge in your vagina or find that
+        your bladder never feels completely empty.
       </p>
-
-      <h3>What can you expect?</h3>
+      <h2>What could be causing my symptoms?</h2>
       <p>
-        <strong>Medical history and initial consultation</strong>
-        <br />
-        To begin with, I take a detailed medical history in order to understand your symptoms and your previous medical
-        background.
+        We ask when your symptoms occur and how they affect your daily life. A
+        pelvic examination can help us check for prolapse of the uterus or
+        vaginal walls.
       </p>
+      <h2>Which treatments could help?</h2>
       <p>
-        <strong>Diagnostic tests</strong>
-        <br />
-        Depending on your needs, examinations such as ultrasound or other specialised tests may be carried out.
+        Depending on the cause, pelvic floor exercises or medication may help.
+        For prolapse, a pessary may be an option. This is a support device
+        placed in the vagina.
       </p>
       <p>
-        <strong>Individual advice and treatment options</strong>
-        <br />
-        I will discuss with you the various treatment options, which can range from pelvic floor training and medication to
-        different types of individually fitted pessaries and surgery.
-      </p>
-      <p>
-        <strong>Referral if needed</strong>
-        <br />
-        In certain cases, a referral to a specialist may be necessary. I will advise and support you throughout this
-        process.
-      </p>
-
-      <h3>Who can attend?</h3>
-      <p>
-        The clinic is open to anyone who suffers from incontinence or pelvic organ prolapse, regardless of age or stage of
-        life.
-      </p>
-
-      <h3>Making an appointment</h3>
-      <p>
-        Please contact us to arrange an appointment. I take plenty of time to answer all your questions in a pleasant
-        atmosphere and to develop an individual treatment plan.
+        We discuss how to tell if treatment is helping and when a specialist
+        assessment might be useful.
       </p>
     </>
   )

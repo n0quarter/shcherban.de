@@ -1,17 +1,26 @@
 import { ServicePage } from "~/components/service-page"
 import { useLang } from "~/lib/i18n"
 import { pageMeta } from "~/lib/seo"
+import { services } from "~/lib/services"
 import type { Route } from "./+types/krebsvorsorge"
 
-const title = { de: "Krebsvorsorge", en: "Cancer screening" }
-const description = {
-  de: "Krebsfrüherkennung in der Frauenarztpraxis in Friedrichshain: Untersuchungen, Spezialtests und Beratung, die von den gesetzlichen Kassen erstattet werden.",
-  en: "Cancer screening at our gynaecological practice in Friedrichshain: examinations, special tests and counselling covered by statutory health insurance.",
-}
+const { title, teaser } = services["krebsvorsorge"]
+const mammography =
+  "https://www.g-ba.de/themen/methodenbewertung/erwachsene/krebsfrueherkennung/mammographie-screening/"
+const bowelScreening =
+  "https://www.g-ba.de/themen/methodenbewertung/erwachsene/krebsfrueherkennung/darmkrebs-screening/"
 
-export const meta = ({ location }: Route.MetaArgs) => pageMeta(location.pathname, title, description)
+export const meta = ({ location }: Route.MetaArgs) =>
+  pageMeta(
+    location.pathname.replace(
+      /\/(impfungen|praeventionsmedizin)\/?$/,
+      "/krebsvorsorge/"
+    ),
+    title,
+    teaser
+  )
 
-export default function Krebsvorsorge() {
+export default function Screening() {
   const lang = useLang()
   return (
     <ServicePage title={title[lang]} image="/images/praxis-25.jpg">
@@ -23,94 +32,122 @@ export default function Krebsvorsorge() {
 function German() {
   return (
     <>
-      <h2>Krebsfrüherkennung</h2>
       <p>
-        Krebsvorsorge umfasst eine Reihe von medizinischen Untersuchungen und Tests, die darauf abzielen, Krebs in einem
-        sehr frühen Stadium zu erkennen oder das Risiko seiner Entwicklung zu minimieren. Die Früherkennung von Krebs ist
-        entscheidend, da die Behandlungschancen in der Regel höher sind, wenn die Krankheit in einem frühen Stadium erkannt
-        wird.
+        Wie oft ist ein Abstrich nötig? Und wann wird die Brust untersucht? Bei
+        der jährlichen Krebsfrüherkennung besprechen wir mit Ihnen, welche
+        Untersuchungen in Ihrem Alter vorgesehen sind und was die Ergebnisse für
+        Sie bedeuten.
+      </p>
+      <h2>Jährliche Krebsfrüherkennung</h2>
+      <p>
+        Ab 20 Jahren fragen wir Sie nach Ihrer gesundheitlichen Vorgeschichte,
+        beraten Sie ausführlich und führen eine gynäkologische Tastuntersuchung
+        durch.
       </p>
       <p>
-        <em>Früherkennungsuntersuchungen, die von den gesetzlichen Kassen erstattet werden:</em>
+        Dabei sprechen wir zum Beispiel über Veränderungen Ihrer Blutung. Zur
+        Untersuchung gehört auch, dass wir die Haut im äußeren Genitalbereich
+        auf Veränderungen ansehen.
       </p>
-
-      <h3>Für Frauen von 20 bis 34 Jahren</h3>
-      <p><strong>Was wird untersucht?</strong></p>
-      <ul>
-        <li>Gezielte Anamnese (z.B. Fragen nach Blutungsstörungen)</li>
-        <li>Gynäkologische Tastuntersuchung</li>
-        <li>Untersuchung der genitalen Hautregion</li>
-      </ul>
-      <p><strong>Spezialtests</strong></p>
-      <ul>
-        <li>Pap-Abstrich für zytologische Untersuchung des Gebärmutterhalses</li>
-      </ul>
-      <p><strong>Weitere Schritte bei auffälligen Befunden</strong></p>
-      <ul>
-        <li>Zytologische Untersuchung</li>
-        <li>HPV-Test</li>
-        <li>Kolposkopie (Spiegelung des Gebärmutterhalses)</li>
-      </ul>
-      <p><strong>Beratung</strong></p>
-      <ul>
-        <li>Ausführliche Beratung über das Ergebnis</li>
-      </ul>
-
-      <h3>Für Frauen ab 35 Jahren</h3>
-      <p><strong>Was wird untersucht?</strong></p>
-      <ul>
-        <li>Gezielte Anamnese (z.B. Fragen nach Blutungsstörungen)</li>
-        <li>Gynäkologische Tastuntersuchung</li>
-        <li>Untersuchung der genitalen Hautregion</li>
-      </ul>
-      <p><strong>Spezialtests</strong></p>
-      <ul>
-        <li>Kombinationsuntersuchung aus zytologischem Abstrich und HPV-Test (alle drei Jahre)</li>
-      </ul>
-      <p><strong>Weitere Schritte bei auffälligen Befunden</strong></p>
-      <ul>
-        <li>Ko-Testung (zytologischer Abstrich plus HPV-Test)</li>
-        <li>Kolposkopie (Spiegelung des Gebärmutterhalses)</li>
-      </ul>
-      <p><strong>Beratung</strong></p>
-      <ul>
-        <li>Ausführliche Beratung über das Ergebnis</li>
-      </ul>
-
-      <h3>Brustuntersuchung ab 30 Jahren</h3>
-      <p><strong>Was wird untersucht?</strong></p>
-      <ul>
-        <li>Gezielte Anamnese (z.B. Fragen nach Veränderungen/Beschwerden)</li>
-        <li>Inspektion und Abtasten der Brust und der regionalen Lymphknoten</li>
-      </ul>
-      <p><strong>Beratung</strong></p>
-      <ul>
-        <li>Anleitung zur Selbstuntersuchung</li>
-        <li>Ausführliche Beratung über das Ergebnis</li>
-      </ul>
-
-      <h3>Mammographie-Screening</h3>
-      <ul>
-        <li>Frauen im Alter von 50 bis 69 Jahren</li>
-        <li>Alle zwei Jahre schriftliche Einladung und Information</li>
-      </ul>
-
-      <h3>Dickdarm- und Rektumuntersuchung</h3>
-      <p><strong>Was wird untersucht?</strong></p>
+      <p>
+        Ab 30 Jahren tasten wir zusätzlich die Brust und die Lymphknoten in den
+        Achselhöhlen ab.
+      </p>
+      <p>Wir zeigen Ihnen auch, wie Sie Ihre Brust selbst abtasten können.</p>
+      <h2>Abstrich am Gebärmutterhals</h2>
       <ul>
         <li>
-          Test auf verborgenes Blut im Stuhl
-          <ul>
-            <li>50 bis 54 Jahren: jährlich</li>
-            <li>ab 55 Jahren: alle zwei Jahre</li>
-          </ul>
+          <strong>20 bis 34 Jahre:</strong> einmal im Jahr ein Pap-Test.
         </li>
-        <li>Früherkennungs-Darmspiegelung ab 55 Jahren</li>
+        <li>
+          <strong>Ab 35 Jahren:</strong> alle drei Jahre ein kombinierter Pap-
+          und HPV-Test.
+        </li>
       </ul>
-      <p><strong>Beratung</strong></p>
+      <p>
+        Für den Pap-Test entnehmen wir mit einer kleinen Bürste oder einem
+        Spatel Zellen vom Gebärmutterhals. Im Labor wird geprüft, ob die Zellen
+        verändert sind. Der HPV-Test untersucht, ob bestimmte humane
+        Papillomviren vorliegen, die das Risiko für Gebärmutterhalskrebs erhöhen
+        können.
+      </p>
+      <p>
+        Auch in den Jahren zwischen den Abstrichen können Sie die jährliche
+        gynäkologische Früherkennungsuntersuchung wahrnehmen.
+      </p>
+      <h2>Was passiert bei einem auffälligen Ergebnis?</h2>
+      <p>
+        Ein auffälliger Abstrich bedeutet für sich genommen noch keine
+        Krebsdiagnose. Wir erklären Ihnen den Befund und besprechen, ob und wann
+        eine weitere Untersuchung sinnvoll ist.
+      </p>
+      <p>
+        Je nach Ergebnis kann das ein erneuter Abstrich oder eine genauere
+        Betrachtung des Gebärmutterhalses mit einer Vergrößerungsoptik sein, die
+        sogenannte Kolposkopie.
+      </p>
+      <h2>Mammographie-Screening</h2>
+      <p>
+        Frauen von <strong>50 bis 75 Jahren</strong> können alle zwei Jahre am
+        Mammographie-Screening teilnehmen. Dabei wird die Brust in einer
+        spezialisierten Screening-Einheit geröntgt. Die Teilnahme ist
+        freiwillig.
+      </p>
+      <p>
+        Für Frauen von 45 bis 49 Jahren ist die Erweiterung bereits beschlossen.
+        Voraussichtlich ab dem 1. August 2027 können sie selbst einen Termin
+        vereinbaren.
+      </p>
+      <p>
+        <a href={mammography}>
+          Informationen des Gemeinsamen Bundesausschusses (G-BA) zum
+          Mammographie-Screening
+        </a>
+      </p>
+      <h2>Darmkrebsfrüherkennung</h2>
+      <p>
+        Ab <strong>50 Jahren</strong> können Sie im Rahmen der gesetzlichen
+        Krankenversicherung zwischen zwei Angeboten wählen:
+      </p>
       <ul>
-        <li>Gezielte einmalige umfassende Beratung über die Möglichkeiten der Darmkrebsfrüherkennung ab 50 Jahren</li>
+        <li>
+          <strong>Stuhltest:</strong> alle zwei Jahre ein Test auf nicht
+          sichtbares Blut im Stuhl.
+        </li>
+        <li>
+          <strong>Darmspiegelung:</strong> bis zu zwei Untersuchungen im Abstand
+          von mindestens zehn Jahren. Wenn Sie bei Ihrer ersten
+          Vorsorgedarmspiegelung bereits 65 Jahre oder älter sind, ist im
+          Programm nur eine vorgesehen.
+        </li>
       </ul>
+      <p>
+        Wird im Stuhl Blut nachgewiesen, sollte die Ursache durch eine
+        Darmspiegelung abgeklärt werden.
+      </p>
+      <p>
+        <a href={bowelScreening}>
+          Informationen des G-BA zur Darmkrebsfrüherkennung
+        </a>
+      </p>
+      <h2 id="impfungen">Impfungen</h2>
+      <p>
+        Wir beraten Sie zu Ihrem Impfschutz und führen Standardimpfungen durch.
+      </p>
+      <p>
+        Bringen Sie gerne Ihren Impfpass zur Vorsorge mit. Gemeinsam schauen wir
+        nach, ob eine Auffrischung ansteht oder Sie eine Impfung nachholen
+        können.
+      </p>
+      <p>
+        Wenn Sie eine Schwangerschaft planen, prüfen wir zum Beispiel, ob Sie
+        gegen Röteln und Windpocken geschützt sind. Auch Fragen zur HPV-Impfung
+        können Sie bei diesem Termin ansprechen.
+      </p>
+      <p className="rounded-2xl bg-tint p-4 font-medium text-ink">
+        Auf Wunsch: gynäkologischer Check-up als Selbstzahlerin in unserer
+        Privatsprechstunde.
+      </p>
     </>
   )
 }
@@ -118,93 +155,100 @@ function German() {
 function English() {
   return (
     <>
-      <h2>Early cancer detection</h2>
       <p>
-        Cancer screening includes a range of medical examinations and tests that aim to detect cancer at a very early
-        stage or to reduce the risk of it developing. Early detection is crucial, because the chances of successful
-        treatment are usually higher when the disease is found early.
+        How often do I need a cervical screening test? When will my breasts be
+        examined? At your annual visit, we explain which tests are offered at
+        your age and what the results mean for you.
+      </p>
+      <h2>Annual cancer screening</h2>
+      <p>
+        From age 20, we ask about your medical history and any changes in your
+        periods. We discuss your questions, examine the skin around the vulva
+        and perform a pelvic examination.
       </p>
       <p>
-        <em>Screening examinations covered by statutory health insurance:</em>
+        From age 30, we also examine your breasts and the lymph nodes in your
+        armpits. We can show you how to check your breasts yourself.
       </p>
-
-      <h3>For women aged 20 to 34</h3>
-      <p><strong>What is examined?</strong></p>
-      <ul>
-        <li>Targeted medical history (e.g. questions about bleeding disorders)</li>
-        <li>Gynaecological palpation</li>
-        <li>Examination of the genital skin area</li>
-      </ul>
-      <p><strong>Special tests</strong></p>
-      <ul>
-        <li>Pap smear for cytological examination of the cervix</li>
-      </ul>
-      <p><strong>Further steps if findings are abnormal</strong></p>
-      <ul>
-        <li>Cytological examination</li>
-        <li>HPV test</li>
-        <li>Colposcopy (examination of the cervix)</li>
-      </ul>
-      <p><strong>Counselling</strong></p>
-      <ul>
-        <li>Detailed discussion of the results</li>
-      </ul>
-
-      <h3>For women aged 35 and over</h3>
-      <p><strong>What is examined?</strong></p>
-      <ul>
-        <li>Targeted medical history (e.g. questions about bleeding disorders)</li>
-        <li>Gynaecological palpation</li>
-        <li>Examination of the genital skin area</li>
-      </ul>
-      <p><strong>Special tests</strong></p>
-      <ul>
-        <li>Combined cytological smear and HPV test (every three years)</li>
-      </ul>
-      <p><strong>Further steps if findings are abnormal</strong></p>
-      <ul>
-        <li>Co-testing (cytological smear plus HPV test)</li>
-        <li>Colposcopy (examination of the cervix)</li>
-      </ul>
-      <p><strong>Counselling</strong></p>
-      <ul>
-        <li>Detailed discussion of the results</li>
-      </ul>
-
-      <h3>Breast examination from age 30</h3>
-      <p><strong>What is examined?</strong></p>
-      <ul>
-        <li>Targeted medical history (e.g. questions about changes or complaints)</li>
-        <li>Inspection and palpation of the breasts and regional lymph nodes</li>
-      </ul>
-      <p><strong>Counselling</strong></p>
-      <ul>
-        <li>Guidance on self-examination</li>
-        <li>Detailed discussion of the results</li>
-      </ul>
-
-      <h3>Mammography screening</h3>
-      <ul>
-        <li>Women aged 50 to 69</li>
-        <li>Written invitation and information every two years</li>
-      </ul>
-
-      <h3>Colon and rectal examination</h3>
-      <p><strong>What is examined?</strong></p>
+      <h2>Cervical screening</h2>
       <ul>
         <li>
-          Test for hidden blood in the stool
-          <ul>
-            <li>Aged 50 to 54: every year</li>
-            <li>From age 55: every two years</li>
-          </ul>
+          <strong>Ages 20 to 34:</strong> a Pap test every year.
         </li>
-        <li>Screening colonoscopy from age 55</li>
+        <li>
+          <strong>From age 35:</strong> a combined Pap and HPV test every three
+          years.
+        </li>
       </ul>
-      <p><strong>Counselling</strong></p>
+      <p>
+        We use a small brush or spatula to take a sample of cells from the
+        cervix. The Pap test checks for cell changes. The HPV test looks for
+        types of human papillomavirus that can increase the risk of cervical
+        cancer.
+      </p>
+      <p>
+        You can still have your annual gynaecological examination in the years
+        between cervical screening tests.
+      </p>
+      <h2>What happens if my result is abnormal?</h2>
+      <p>
+        An abnormal result does not necessarily mean you have cancer. We explain
+        your results and agree on the next steps with you. You may need another
+        cervical sample or a closer examination of your cervix under
+        magnification, called a colposcopy.
+      </p>
+      <h2>Breast cancer screening</h2>
+      <p>
+        In Germany, women aged <strong>50 to 75</strong> can have a mammogram
+        every two years at a screening centre. This is an X-ray of the breasts.
+        Participation is voluntary.
+      </p>
+      <p>
+        Women aged 45 to 49 are expected to be able to book their own screening
+        appointments from 1 August 2027.
+      </p>
+      <p>
+        <a href={mammography}>
+          Federal Joint Committee (G-BA) information on mammography screening
+          (in German)
+        </a>
+      </p>
+      <h2>Bowel cancer screening</h2>
+      <p>
+        From <strong>age 50</strong>, statutory health insurance in Germany
+        covers a choice of two screening options:
+      </p>
       <ul>
-        <li>One-time comprehensive counselling on colorectal cancer screening options from age 50</li>
+        <li>A stool test every two years to check for hidden blood.</li>
+        <li>
+          Up to two screening colonoscopies, at least ten years apart. If you
+          have your first screening colonoscopy at age 65 or older, the
+          programme covers one screening colonoscopy.
+        </li>
       </ul>
+      <p>
+        If the stool test detects blood, a colonoscopy is recommended to
+        investigate the cause.
+      </p>
+      <p>
+        <a href={bowelScreening}>
+          G-BA information on bowel cancer screening (in German)
+        </a>
+      </p>
+      <h2 id="impfungen">Vaccinations</h2>
+      <p>
+        We review your vaccination history and provide routine vaccinations.
+        Please bring your vaccination record so we can check whether you need a
+        booster or have missed any doses.
+      </p>
+      <p>
+        If you are planning a pregnancy, we can check your protection against
+        rubella and chickenpox. You can also ask us about HPV vaccination.
+      </p>
+      <p className="rounded-2xl bg-tint p-4 font-medium text-ink">
+        You can also book a gynaecological check-up as a self-paying patient in
+        our private clinic.
+      </p>
     </>
   )
 }

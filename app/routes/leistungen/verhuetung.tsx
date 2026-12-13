@@ -1,17 +1,15 @@
 import { ServicePage } from "~/components/service-page"
 import { useLang } from "~/lib/i18n"
 import { pageMeta } from "~/lib/seo"
+import { services } from "~/lib/services"
 import type { Route } from "./+types/verhuetung"
 
-const title = { de: "Verhütung", en: "Contraception" }
-const description = {
-  de: "Persönliche Verhütungsberatung in Friedrichshain: Anamnese, Aufklärung über alle Methoden, individuelle Empfehlung, Verschreibung und Einsetzen.",
-  en: "Personal contraception advice in Friedrichshain: medical history, information on all methods, an individual recommendation, prescription and fitting.",
-}
+const { title, teaser } = services["verhuetung"]
 
-export const meta = ({ location }: Route.MetaArgs) => pageMeta(location.pathname, title, description)
+export const meta = ({ location }: Route.MetaArgs) =>
+  pageMeta(location.pathname, title, teaser)
 
-export default function Verhuetung() {
+export default function Contraception() {
   const lang = useLang()
   return (
     <ServicePage title={title[lang]}>
@@ -23,49 +21,33 @@ export default function Verhuetung() {
 function German() {
   return (
     <>
-      <h2>Verhütungsberatung</h2>
-      <p>Finden Sie die Methode, die zu Ihnen passt.</p>
       <p>
-        Die Wahl der richtigen Verhütungsmethode ist eine sehr persönliche Entscheidung, die von vielen verschiedenen
-        Faktoren abhängt. In unserer Praxis biete ich Ihnen eine umfassende Beratung und detaillierte Informationen zu den
-        verschiedenen Verhütungsmöglichkeiten, damit Sie die für Sie passende Methode finden können.
+        Möchten Sie ohne Hormone verhüten? Suchen Sie eine Methode, an die Sie
+        im Alltag möglichst selten denken müssen? Oder möchten Sie wechseln,
+        weil Sie Ihr bisheriges Verhütungsmittel nicht gut vertragen?
       </p>
-
-      <h3>Was passiert in der Beratung?</h3>
+      <h2>Welche Möglichkeiten habe ich?</h2>
       <p>
-        <strong>Anamnese</strong>
-        <br />
-        Zu Beginn führe ich eine ausführliche Anamnese durch, um Ihre individuellen Bedürfnisse und gesundheitlichen
-        Voraussetzungen besser zu verstehen.
+        Gemeinsam grenzen wir die Auswahl ein. Dazu besprechen wir, was Ihnen
+        bei der Verhütung besonders wichtig ist und welche Erfahrungen Sie
+        bisher gemacht haben.
       </p>
       <p>
-        <strong>Information und Aufklärung</strong>
-        <br />
-        Sie erhalten von mir detaillierte Informationen zu den verschiedenen Verhütungsmethoden und erfahren mehr über
-        deren jeweilige Vor- und Nachteile.
+        Wir vergleichen mit Ihnen zum Beispiel Pille, Vaginalring, Kondom,
+        Hormon- und Kupferspirale. Dabei geht es darum, wie zuverlässig die
+        jeweilige Methode im Alltag ist, wie sie angewendet wird und wie sie
+        sich auf Ihre Blutung auswirken kann.
       </p>
       <p>
-        <strong>Empfehlung</strong>
-        <br />
-        Basierend auf Ihren Bedürfnissen und Ihrer Gesundheitsgeschichte gebe ich Ihnen eine individuelle Empfehlung.
+        Anhand Ihrer Krankengeschichte prüfen wir, ob gesundheitliche Gründe
+        gegen eine bestimmte Methode sprechen. Wir besprechen mögliche
+        Nebenwirkungen und erklären, welche Kontrollen sinnvoll sind.
       </p>
+      <h2>Wenn Sie sich für eine Spirale interessieren</h2>
       <p>
-        <strong>Verschreibung und Einsetzen</strong>
-        <br />
-        Je nachdem, welche Methode für Sie in Frage kommt, kann ich Ihnen das entsprechende Verhütungsmittel direkt
-        verschreiben oder einsetzen.
-      </p>
-      <p>
-        <strong>Nachsorge</strong>
-        <br />
-        Selbstverständlich biete ich auch regelmäßige Kontrolltermine an, um sicherzustellen, dass das gewählte
-        Verhütungsmittel gut vertragen wird und effektiv ist.
-      </p>
-
-      <h3>Nächste Schritte</h3>
-      <p>
-        Für eine individuelle Beratung vereinbaren Sie bitte einen Termin mit mir. Ich nehme mir gerne Zeit, um all Ihre
-        Fragen zu beantworten.
+        Wir erklären Ihnen vorab, wie das Einlegen abläuft, welche Beschwerden
+        auftreten können und wie sich Schmerzen lindern lassen. Auch wenn Sie
+        eine Spirale entfernen lassen möchten, können Sie sich an uns wenden.
       </p>
     </>
   )
@@ -74,47 +56,30 @@ function German() {
 function English() {
   return (
     <>
-      <h2>Contraception advice</h2>
-      <p>Find the method that suits you.</p>
       <p>
-        Choosing the right method of contraception is a very personal decision that depends on many different factors.
-        At our practice I offer comprehensive advice and detailed information on the various contraceptive options, so
-        that you can find the method that is right for you.
+        Would you prefer a hormone-free method? Would you like contraception you
+        rarely need to think about? Or are you having side effects and
+        considering a change?
       </p>
-
-      <h3>What happens during the consultation?</h3>
+      <h2>What are my options?</h2>
       <p>
-        <strong>Medical history</strong>
-        <br />
-        First, I take a detailed medical history to better understand your individual needs and health circumstances.
+        We start with what matters most to you and your experience of
+        contraception so far.
       </p>
       <p>
-        <strong>Information and explanation</strong>
-        <br />
-        I give you detailed information on the various methods of contraception and explain the advantages and
-        disadvantages of each.
+        We can compare the pill, vaginal ring, condoms and hormonal or copper
+        coils. We discuss how reliable each method is in everyday use, how to
+        use it and how it might affect your periods.
       </p>
       <p>
-        <strong>Recommendation</strong>
-        <br />
-        Based on your needs and your medical history, I give you an individual recommendation.
+        We review your medical history to see whether any options are unsuitable
+        for you, explain possible side effects and discuss follow-up checks.
       </p>
+      <h2>If you are considering a coil</h2>
       <p>
-        <strong>Prescription and fitting</strong>
-        <br />
-        Depending on which method is suitable for you, I can prescribe or fit the contraceptive directly.
-      </p>
-      <p>
-        <strong>Follow-up care</strong>
-        <br />
-        Of course, I also offer regular check-ups to make sure that the contraceptive you have chosen is well tolerated
-        and effective.
-      </p>
-
-      <h3>Next steps</h3>
-      <p>
-        For individual advice, please make an appointment with me. I am happy to take the time to answer all your
-        questions.
+        We explain how a coil is fitted, what discomfort you might experience
+        and how pain can be managed. You can also come to us to have a coil
+        removed.
       </p>
     </>
   )

@@ -1,17 +1,15 @@
 import { ServicePage } from "~/components/service-page"
 import { useLang } from "~/lib/i18n"
 import { pageMeta } from "~/lib/seo"
+import { services } from "~/lib/services"
 import type { Route } from "./+types/hormonsprechstunde"
 
-const title = { de: "Hormonsprechstunde", en: "Hormone consultation" }
-const description = {
-  de: "Hormonsprechstunde in Friedrichshain: Diagnostik und Beratung bei hormonellen Störungen, Menstruationsbeschwerden und Wechseljahren.",
-  en: "Hormone consultation in Friedrichshain: diagnosis and advice on hormonal disorders, menstrual problems and the menopause.",
-}
+const { title, teaser } = services["hormonsprechstunde"]
 
-export const meta = ({ location }: Route.MetaArgs) => pageMeta(location.pathname, title, description)
+export const meta = ({ location }: Route.MetaArgs) =>
+  pageMeta(location.pathname, title, teaser)
 
-export default function Hormonsprechstunde() {
+export default function Hormones() {
   const lang = useLang()
   return (
     <ServicePage title={title[lang]} image="/images/praxis-15.jpg">
@@ -23,53 +21,42 @@ export default function Hormonsprechstunde() {
 function German() {
   return (
     <>
-      <h2>Hormonsprechstunde: Ihr Weg zu hormoneller Balance</h2>
-
-      <h3>Was ist die Hormonsprechstunde?</h3>
       <p>
-        Hormonelle Imbalancen können vielfältige Auswirkungen auf Ihren Körper und Ihr Wohlbefinden haben. In unserer
-        Praxis biete ich Ihnen eine spezielle Hormonsprechstunde an, um diese komplexen Fragen rund um hormonelle
-        Störungen, Menstruationsbeschwerden, Wechseljahre und weitere Themen zu klären.
+        Kommt Ihre Periode nur selten oder bleibt sie ganz aus? Sind die
+        Schmerzen während der Blutung so stark, dass Sie Ihren Alltag danach
+        planen müssen? In der Sprechstunde gehen wir mit Ihnen der Frage nach,
+        was hinter diesen Beschwerden stecken kann.
       </p>
-
-      <h3>Was erwartet Sie?</h3>
+      <h2>Zyklus und Hormone</h2>
       <p>
-        <strong>Anamnese und Erstberatung</strong>
-        <br />
-        Zunächst führe ich eine detaillierte Anamnese durch, um Ihre aktuelle hormonelle Situation, Symptome und
-        besonderen Anliegen zu verstehen.
+        Bei Zyklusveränderungen, Akne, vermehrtem Haarwuchs oder Haarausfall
+        kann unter anderem das PMOS (früher PCOS) eine Rolle spielen. Auch
+        ausgeprägte körperliche oder psychische Beschwerden vor der Periode (PMS
+        oder PMDS) sind ein Anlass für ein Gespräch.
       </p>
+      <h2>Bei Verdacht auf Endometriose</h2>
       <p>
-        <strong>Diagnostische Maßnahmen</strong>
-        <br />
-        Abhängig von Ihrer Anamnese können spezielle Hormontests, Ultraschalluntersuchungen und weitere diagnostische
-        Verfahren durchgeführt werden.
+        Wir beraten Sie bei starken Regelschmerzen, chronischen
+        Unterbauchschmerzen und bereits bekannter Endometriose.
       </p>
       <p>
-        <strong>Individuelle Beratung</strong>
-        <br />
-        Nach Auswertung der Testergebnisse bespreche ich mit Ihnen die verschiedenen Behandlungsoptionen und was für Sie
-        am besten geeignet ist.
+        Wann beginnen die Schmerzen? Treten sie auch zwischen den Blutungen auf?
+        Was hat Ihnen bisher geholfen? Falls Sie Ihren Zyklus oder Ihre
+        Schmerzen schon dokumentieren, können wir Ihre Notizen gemeinsam
+        durchgehen.
+      </p>
+      <h2>Welche Untersuchung ist sinnvoll?</h2>
+      <p>
+        Je nach Beschwerden und Vorgeschichte können eine gynäkologische
+        Untersuchung, ein Ultraschall oder gezielte Hormonbestimmungen sinnvoll
+        sein.
       </p>
       <p>
-        <strong>Behandlungswege</strong>
-        <br />
-        Je nach Bedarf biete ich Beratung zu hormonellen Therapien, natürlichen Behandlungsalternativen und weiteren
-        therapeutischen Möglichkeiten. Bei spezifischen Problemen oder Erkrankungen kann ich Sie für eine weiterführende
-        Behandlung überweisen.
+        Wir klären mögliche Ursachen ab und besprechen mit Ihnen, welche
+        Behandlung infrage kommt.
       </p>
-
-      <h3>Wer kann teilnehmen?</h3>
-      <p>
-        Die Hormonsprechstunde ist für alle Personen geeignet, die Fragen oder Bedenken im Zusammenhang mit hormonellen
-        Imbalancen haben. Dies kann Personen in verschiedenen Lebensphasen betreffen, von der Pubertät über die
-        Schwangerschaft bis zu den Wechseljahren.
-      </p>
-
-      <h3>Wie kann ich einen Termin vereinbaren?</h3>
-      <p>
-        Um einen Termin für die Hormonsprechstunde zu vereinbaren, kontaktieren Sie uns bitte. Ich nehme mir ausreichend
-        Zeit, um all Ihre Fragen und Anliegen detailliert zu klären.
+      <p className="rounded-2xl bg-tint p-4 font-medium text-ink">
+        Ausführliche Beratung als Privatsprechstunde
       </p>
     </>
   )
@@ -78,51 +65,35 @@ function German() {
 function English() {
   return (
     <>
-      <h2>Hormone consultation: your path to hormonal balance</h2>
-
-      <h3>What is the hormone consultation?</h3>
       <p>
-        Hormonal imbalances can affect your body and your well-being in many ways. At our practice I offer a dedicated
-        hormone consultation to address these complex questions around hormonal disorders, menstrual problems, the
-        menopause and other topics.
+        Are your periods infrequent or absent? Is period pain so severe that you
+        have to plan your day around it? We can help you explore possible
+        causes.
       </p>
-
-      <h3>What can you expect?</h3>
+      <h2>Periods and hormones</h2>
       <p>
-        <strong>Medical history and initial consultation</strong>
-        <br />
-        First, I take a detailed medical history to understand your current hormonal situation, your symptoms and your
-        particular concerns.
+        Changes in your cycle, acne, increased hair growth or hair loss can be
+        associated with PMOS (formerly PCOS). You can also talk to us about
+        severe physical or emotional symptoms before your period (PMS or PMDD).
       </p>
+      <h2>Possible endometriosis</h2>
       <p>
-        <strong>Diagnostic tests</strong>
-        <br />
-        Depending on your medical history, special hormone tests, ultrasound scans and other diagnostic procedures can
-        be carried out.
+        We offer advice for severe period pain, chronic pelvic pain and
+        diagnosed endometriosis.
       </p>
       <p>
-        <strong>Individual advice</strong>
-        <br />
-        Once the test results have been evaluated, I discuss the various treatment options with you and what is best
-        suited to you.
+        When does the pain start? Do you also have pain between periods? What
+        has helped so far? If you already track your cycle or symptoms, we can
+        look at your notes together.
       </p>
+      <h2>Which tests could help?</h2>
       <p>
-        <strong>Treatment options</strong>
-        <br />
-        Depending on your needs, I offer advice on hormone therapies, natural treatment alternatives and other
-        therapeutic options. For specific problems or conditions, I can refer you for further treatment.
+        Depending on your symptoms and medical history, a pelvic examination,
+        ultrasound or specific hormone tests may be useful. We discuss possible
+        causes and treatment options with you.
       </p>
-
-      <h3>Who can attend?</h3>
-      <p>
-        The hormone consultation is suitable for anyone who has questions or concerns relating to hormonal imbalances.
-        This can affect people at different stages of life, from puberty through pregnancy to the menopause.
-      </p>
-
-      <h3>How can I make an appointment?</h3>
-      <p>
-        To make an appointment for the hormone consultation, please contact us. I take plenty of time to address all
-        your questions and concerns in detail.
+      <p className="rounded-2xl bg-tint p-4 font-medium text-ink">
+        In-depth advice is available in a private consultation.
       </p>
     </>
   )

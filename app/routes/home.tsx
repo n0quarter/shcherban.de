@@ -5,7 +5,7 @@ import { Link } from "react-router"
 import { DoctolibLogo } from "~/components/doctolib-logo"
 import { PhotoGallery } from "~/components/photo-gallery"
 import { SectionDivider } from "~/components/section-divider"
-import { ServiceGroups } from "~/components/service-groups"
+import { ServiceCards } from "~/components/service-cards"
 import { buttonVariants } from "~/components/ui/button"
 import { localizedPath, useLang, type Lang } from "~/lib/i18n"
 import { bookingLabel, practice } from "~/lib/practice"
@@ -14,12 +14,12 @@ import { cn } from "~/lib/utils"
 import type { Route } from "./+types/home"
 
 const title = {
-  de: "Frauen-Gesundheit im Herzen von Friedrichshain – Ihre Wohlfühlpraxis",
-  en: "Women's health in the heart of Friedrichshain",
+  de: "Frauenarztpraxis Ganna Shcherban in Berlin-Friedrichshain",
+  en: "Ganna Shcherban’s gynaecological practice in Berlin-Friedrichshain",
 }
 const description = {
-  de: "Frauenarztpraxis Ganna Shcherban in Berlin-Friedrichshain: Vorsorge, Verhütung, Schwangerschaftsbetreuung, Kinderwunsch und Menopause-Beratung.",
-  en: "Gynaecological practice of Ganna Shcherban in Berlin-Friedrichshain: screening, contraception, pregnancy care, fertility and menopause advice.",
+  de: "Ganna Shcherban, Fachärztin für Gynäkologie und Geburtshilfe in Berlin-Friedrichshain. Lernen Sie unser Praxisteam und unsere Leistungen kennen.",
+  en: "Ganna Shcherban, specialist in gynaecology and obstetrics in Berlin-Friedrichshain. Meet our team and explore our services.",
 }
 
 export const meta = ({ location }: Route.MetaArgs) => pageMeta(location.pathname, title, description)
@@ -27,10 +27,10 @@ export const meta = ({ location }: Route.MetaArgs) => pageMeta(location.pathname
 const text = {
   de: {
     heading: ["Frauenarztpraxis ", "Ganna Shcherban", " in Berlin-Friedrichshain"],
-    doctorRole: "Fachärztin für Frauenheilkunde und Geburtshilfe",
-    servicesHeading: "Wobei wir Sie begleiten",
+    doctorRole: "Fachärztin für Gynäkologie und Geburtshilfe",
+    servicesHeading: "Unsere Leistungen",
     allServices: "Alle Leistungen",
-    practiceHeading: "Ein Ort zum Wohlfühlen",
+    practiceHeading: "Ein Blick in die Praxis",
     practiceTour: "Rundgang durch die Praxis",
     photos: [
       { src: "/images/praxis-27.jpg", caption: "Der helle Wartebereich" },
@@ -43,9 +43,9 @@ const text = {
   en: {
     heading: ["Gynaecological practice ", "Ganna Shcherban", " in Berlin-Friedrichshain"],
     doctorRole: "Specialist in gynaecology and obstetrics",
-    servicesHeading: "How we can help",
+    servicesHeading: "Our services",
     allServices: "All services",
-    practiceHeading: "A place to feel at ease",
+    practiceHeading: "Inside our practice",
     practiceTour: "Tour the practice",
     photos: [
       { src: "/images/praxis-27.jpg", caption: "The bright waiting area" },
@@ -74,7 +74,6 @@ export default function Home() {
               {t.heading[2]}
             </h1>
             <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted-foreground [&_strong]:font-semibold [&_strong]:text-ink">
-              <HeroIntro lang={lang} />
               <WelcomeLetter lang={lang} />
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -105,12 +104,10 @@ export default function Home() {
 
       <SectionDivider />
 
-      {/* Services, grouped */}
+      {/* Services */}
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16">
-        <SectionHeading heading={t.servicesHeading}>
-          <MoreLink to={localizedPath(lang, "/leistungen/")}>{t.allServices}</MoreLink>
-        </SectionHeading>
-        <ServiceGroups className="mt-12" />
+        <SectionHeading heading={t.servicesHeading} />
+        <ServiceCards className="mt-12" />
       </section>
 
       <SectionDivider />
@@ -146,71 +143,52 @@ function MoreLink({ to, className, children }: { to: string; className?: string;
   )
 }
 
-/** Opening of the welcome letter, shown in the hero under the headline. */
-function HeroIntro({ lang }: { lang: Lang }) {
-  if (lang === "en") {
-    return (
-      <>
-        <p>
-          As a specialist in gynaecology and obstetrics, I, <strong>Ganna Shcherban</strong>, warmly welcome you to our
-          practice.
-        </p>
-        <p>
-          From check-ups and counselling to contraception, pregnancy care and menopause advice – your health and
-          well-being are our top priority.
-        </p>
-      </>
-    )
-  }
-  return (
-    <>
-      <p>
-        Als Fachärztin für Frauenheilkunde und Geburtshilfe, <strong>Ganna Shcherban</strong>, heiße ich Sie herzlich
-        willkommen in unserer Praxis.
-      </p>
-      <p>
-        Von Vorsorgeuntersuchungen und Beratung, über Verhütung und Schwangerschaftsbetreuung, bis hin zur
-        Menopause-Beratung – Ihre Gesundheit und Ihr Wohlbefinden stehen bei uns an erster Stelle.
-      </p>
-    </>
-  )
-}
-
-/** Rest of the welcome letter (its opening is in the hero). */
 function WelcomeLetter({ lang }: { lang: Lang }) {
   if (lang === "en") {
     return (
       <>
+        <p>Welcome to my practice!</p>
         <p>
-          I am pleased to say that our practice is equipped with state-of-the-art medical technology and that our
-          diagnostic and treatment approaches are based on the latest evidence-based research.
+          I’m <strong>Ganna Shcherban</strong>, a specialist in gynaecology and obstetrics. I began my medical career
+          in Ukraine in 2006 and later worked in hospitals and medical practices in Germany. Since 2023, I’ve run
+          my own practice in Berlin-Friedrichshain.
+        </p>
+        <p>My team and I offer the full range of outpatient gynaecological and antenatal care.</p>
+        <p>
+          For me, modern medicine means combining current scientific evidence with my clinical experience and
+          your personal preferences. I explain your results and discuss which treatment best suits your situation.
         </p>
         <p>
-          To give you the best possible care, I work closely with my team, the medical assistants{" "}
-          <strong>Jessica Richter</strong> and <strong>Sabine Lüdecke</strong>.
+          My medical assistants, <strong>Jessica Richter</strong> and <strong>Sabine Lüdecke</strong>, are there
+          to support you and answer your questions from the time you arrive through to your examination.
         </p>
-        <p>Together we do everything we can to create a calm and safe atmosphere for your well-being.</p>
-        <p>Book your first appointment and experience personal, competent care from our team. We look forward to welcoming you to our practice.</p>
-        <p className="font-medium text-ink italic">– Your team at the gynaecological practice of Ganna Shcherban</p>
       </>
     )
   }
   return (
     <>
+      <p>Herzlich willkommen in meiner Praxis!</p>
       <p>
-        Ich freue mich, Ihnen mitteilen zu können, dass unsere Praxis mit modernster Medizintechnik ausgestattet ist und
-        dass unsere Diagnose- und Behandlungsansätze auf der aktuellsten, evidenzbasierten Forschung basieren.
+        Ich bin <strong>Ganna Shcherban</strong>, Fachärztin für Gynäkologie und
+        Geburtshilfe. Meine ärztliche Laufbahn begann 2006 in der Ukraine. Später
+        arbeitete ich in Kliniken und Praxen in Deutschland. Seit 2023 führe ich
+        meine eigene Praxis in Berlin-Friedrichshain.
       </p>
       <p>
-        Zur bestmöglichen Betreuung arbeite ich eng mit meinem Team zusammen, das aus den medizinischen Fachangestellten{" "}
-        <strong>Jessica Richter</strong> und <strong>Sabine Lüdecke</strong> besteht.
+        Mein Team und ich bieten Ihnen das gesamte Spektrum der ambulanten
+        Frauenheilkunde und Schwangerschaftsbetreuung.
       </p>
-      <p>Gemeinsam setzen wir alles daran, eine beruhigende und sichere Atmosphäre für Ihr Wohlbefinden zu schaffen.</p>
       <p>
-        Vereinbaren Sie Ihren ersten Termin und erleben Sie die Vorteile einer persönlichen und kompetenten Betreuung
-        durch unser Team. Wir freuen uns darauf, Sie in unserer Praxis begrüßen zu dürfen.
+        Moderne Medizin bedeutet für mich, aktuelle wissenschaftliche Erkenntnisse
+        mit meiner ärztlichen Erfahrung und Ihren persönlichen Wünschen zu
+        verbinden. Ich erkläre Ihnen Ihre Befunde und bespreche mit Ihnen, welche
+        Behandlung zu Ihrer Situation passt.
       </p>
-      <p className="font-medium text-ink italic">– Ihr Team der Frauenarztpraxis Ganna Shcherban</p>
+      <p>
+        Meine medizinischen Fachangestellten <strong>Jessica Richter</strong> und{" "}
+        <strong>Sabine Lüdecke</strong> begleiten Sie von der Anmeldung bis zur
+        Untersuchung und sind für Ihre Fragen da.
+      </p>
     </>
   )
 }
