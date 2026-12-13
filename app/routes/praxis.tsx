@@ -62,7 +62,7 @@ export default function Praxis() {
                   type="button"
                   onClick={() => setOpenIndex(index)}
                   aria-label={`${t.enlarge}: ${photo.caption}`}
-                  className="group block w-full cursor-zoom-in overflow-hidden rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring"
+                  className="group block w-full cursor-zoom-in overflow-hidden rounded-photo outline-none focus-visible:ring-3 focus-visible:ring-ring"
                 >
                   <img
                     src={photo.src}

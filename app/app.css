@@ -10,6 +10,8 @@
 @theme inline {
     --font-heading: 'Roboto Variable', sans-serif;
     --font-sans: 'Roboto Variable', sans-serif;
+    --radius-photo: 24px;
+    --color-body: #414b5b;
     --color-ink: var(--ink);
     --color-sun: var(--sun);
     --color-tint: var(--tint);

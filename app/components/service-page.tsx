@@ -24,7 +24,7 @@ export function ServicePage({ title, image, children }: { title: string; image?:
       </div>
       <PageHeader title={title} />
       <div className={cn("mx-auto max-w-6xl px-4", image && "grid gap-12 md:grid-cols-[1fr_16rem] lg:grid-cols-[1fr_20rem]")}>
-        <article className="diamond-bullets prose min-w-0 max-w-3xl prose-neutral hyphens-auto [overflow-wrap:anywhere] prose-headings:font-heading prose-headings:font-semibold">
+        <article className="diamond-bullets prose prose-lg min-w-0 max-w-3xl text-body hyphens-auto [overflow-wrap:anywhere] prose-headings:font-heading prose-headings:font-semibold">
           {children}
         </article>
         {image && (
@@ -32,7 +32,7 @@ export function ServicePage({ title, image, children }: { title: string; image?:
             src={image}
             alt=""
             loading="lazy"
-            className="aspect-[4/5] w-full rounded-3xl object-cover md:sticky md:top-8 md:self-start"
+            className="aspect-[4/5] w-full rounded-photo object-cover md:sticky md:top-8 md:self-start"
           />
         )}
       </div>

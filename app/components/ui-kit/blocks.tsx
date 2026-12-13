@@ -1,8 +1,10 @@
 // Categories 10–19 of the internal /ui-kit page: containers, photos, textures, ornaments, header and buttons.
-import { ArrowRightIcon, CalendarCheckIcon, ClockIcon, MicroscopeIcon } from "lucide-react"
+import { ArrowRightIcon, ClockIcon, MicroscopeIcon } from "lucide-react"
 
 import { DiamondFrame, LogoDiamond, SimpleLogoMark, Sparkle, SparkleCluster } from "~/components/brand"
-import { DoctolibLogo } from "~/components/doctolib-logo"
+import { BookingButton, Plate, PlateHead, Wall, YellowBar } from "~/components/nameplate"
+import { ServiceCard } from "~/components/service-cards"
+import { practice, siteName } from "~/lib/practice"
 import { Category, Variant, Variants } from "~/components/ui-kit/parts"
 import { questions } from "~/components/ui-kit/questions"
 import { buttonVariants } from "~/components/ui/button"
@@ -13,9 +15,9 @@ const quote = "Gemeinsam setzen wir alles daran, eine beruhigende und sichere At
 export function KitBlocks() {
   return (
     <>
-      <Category id="icon-container" questions={questions["icon-container"]} title="10 · Icon container" note="For service icons and contact icons. One style everywhere: A.">
+      <Category id="icon-container" questions={questions["icon-container"]} title="10 · Icon container" note="Service cards use a white square on pale blue.">
         <Variants>
-          <Variant letter="A" name="White square on pale blue" usedOn="services (Startseite, Leistungen), Kontakt cards and hours">
+          <Variant letter="A" name="White square on pale blue" usedOn="service cards on Startseite and Leistungen">
             <div className="rounded-2xl bg-tint p-4">
               <IconBox className="size-10 rounded-xl bg-background" />
             </div>
@@ -43,12 +45,12 @@ export function KitBlocks() {
         </Variants>
       </Category>
 
-      <Category id="photo-frame" questions={questions["photo-frame"]} title="11 · Photo frame" note="How portraits and practice photos are framed.">
+      <Category id="photo-frame" questions={questions["photo-frame"]} title="11 · Photo frame" note="Portraits and practice photos use 24 px corners. Team avatars retain their diamond shape.">
         <Variants>
           <Variant letter="A" name="Rounded + tilted tint" usedOn="Startseite portrait">
             <div className="relative mx-auto w-36">
               <div className="absolute -inset-2 -z-10 rotate-3 rounded-[1.75rem] bg-primary/10" />
-              <Photo className="rounded-[1.5rem]" />
+              <Photo className="rounded-photo" />
             </div>
           </Variant>
           <Variant letter="B" name="Logo diamond crop (exact logo shape)">
@@ -58,12 +60,12 @@ export function KitBlocks() {
           </Variant>
           <Variant letter="C" name="Rounded + stars">
             <div className="relative mx-auto w-36">
-              <Photo className="rounded-[1.5rem]" />
+              <Photo className="rounded-photo" />
               <SparkleCluster className="absolute -top-5 -right-6 size-14" />
             </div>
           </Variant>
-          <Variant letter="D" name="Plain rounded" usedOn="Praxis, Leistungen, Praxisteam (3 different corner radii)">
-            <Photo className="mx-auto w-36 rounded-[1.5rem]" />
+          <Variant letter="D" name="Plain rounded" usedOn="Praxis, Leistungen, Praxisteam, Kontakt">
+            <Photo className="mx-auto w-36 rounded-photo" />
           </Variant>
           <Variant letter="F" name="A, tilt in mid blue">
             <TiltedPhoto tint="bg-primary/30" />
@@ -89,17 +91,17 @@ export function KitBlocks() {
 
       <Category id="panel" questions={questions["panel"]} title="12 · Panel / card" note="Containers for grouped content.">
         <Variants>
-          <Variant letter="A" name="Pale tint" usedOn="service groups, team cards, Kontakt hours, Impressum note">
+          <Variant letter="A" name="Pale tint" usedOn="service cards, team cards, service and legal notes">
             <Panel className="bg-tint" />
           </Variant>
-          <Variant letter="B" name="Outlined" usedOn="Kontakt cards, “Anliegen nicht dabei?”, accordion">
+          <Variant letter="B" name="Outlined" usedOn="“Ihr Anliegen ist nicht dabei?”, accordion">
             <Panel className="border" />
           </Variant>
-          <Variant letter="C" name="Blue + watermark diamond" usedOn="footer, Kontakt booking panel">
+          <Variant letter="C" name="Blue + watermark diamond" usedOn="footer">
             <div className="relative w-full overflow-hidden rounded-3xl bg-primary p-6 text-primary-foreground">
-              <LogoDiamond className="absolute -right-10 -bottom-12 size-40 text-white/10" />
-              <p className="relative font-semibold">Vereinbaren Sie Ihren Termin</p>
-              <p className="relative mt-1 text-sm text-primary-foreground/80">Online über Doctolib.</p>
+              <LogoDiamond className="absolute -right-10 -bottom-12 size-40 text-white/8" />
+              <p className="relative text-base font-normal">{practice.doctor}</p>
+              <p className="relative mt-4 text-2xl font-medium">{siteName.de}</p>
             </div>
           </Variant>
           <Variant letter="D" name="Tint + star corner">
@@ -110,6 +112,16 @@ export function KitBlocks() {
             </div>
           </Variant>
         </Variants>
+        <div className="mt-4">
+          <Variant letter="E" name="Practice nameplate" usedOn="Kontakt">
+            <Wall className="w-full p-3 sm:p-8">
+              <Plate className="p-6 sm:p-10">
+                <PlateHead />
+                <YellowBar className="mt-7" />
+              </Plate>
+            </Wall>
+          </Variant>
+        </div>
       </Category>
 
       <Category id="background" questions={questions["background"]} title="13 · Background texture" note="A quiet texture for one or two special areas (e.g. the booking block or the footer) – never behind long text.">
@@ -135,28 +147,28 @@ export function KitBlocks() {
 
       <Category id="section-title" questions={questions["section-title"]} title="14 · Section title layout" note="How a section starts. Shown at real size.">
         <Variants wide>
-          <Variant letter="A" name="Title + link on the right" usedOn="Startseite sections">
+          <Variant letter="A" name="Title + link on the right" usedOn="Startseite practice gallery">
             <div className="flex w-full flex-wrap items-end justify-between gap-4">
-              <p className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-[2.125rem]">Wobei wir Sie begleiten</p>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-primary">Alle Leistungen <ArrowRightIcon className="size-4" /></span>
+              <p className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-[2.125rem]">Ein Blick in die Praxis</p>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-primary">Rundgang durch die Praxis <ArrowRightIcon className="size-4" /></span>
             </div>
           </Variant>
           <Variant letter="B" name="Numbered">
             <div className="w-full">
               <p className="text-sm font-semibold text-primary tabular-nums">01 — Leistungen</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Wobei wir Sie begleiten</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Ein Blick in die Praxis</p>
             </div>
           </Variant>
           <Variant letter="C" name="Centred with star">
             <div className="w-full text-center">
               <Sparkle className="mx-auto size-6 text-sun" />
-              <p className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Wobei wir Sie begleiten</p>
+              <p className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Ein Blick in die Praxis</p>
             </div>
           </Variant>
           <Variant letter="D" name="Big pale diamond behind">
             <div className="relative w-full py-4">
               <LogoDiamond className="absolute top-1/2 -left-2 size-24 -translate-y-1/2 text-tint" />
-              <p className="relative pl-6 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Wobei wir Sie begleiten</p>
+              <p className="relative pl-6 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Ein Blick in die Praxis</p>
             </div>
           </Variant>
           <Variant letter="E" name="Subheading with small diamond (service pages)">
@@ -170,7 +182,7 @@ export function KitBlocks() {
         </Variants>
       </Category>
 
-      <Category id="quote" questions={questions["quote"]} title="15 · Quote / highlight" note="To bring Ganna's own voice forward – one sentence from her welcome letter that is not already in the hero.">
+      <Category id="quote" questions={questions["quote"]} title="15 · Quote / highlight" note="To bring Ganna's own voice forward – illustrative copy only.">
         <Variants wide>
           <Variant letter="A" name="Large quote with star">
             <figure className="w-full">
@@ -219,13 +231,13 @@ export function KitBlocks() {
               <Constellation className="h-24 text-sun" />
             </div>
           </Variant>
-          <Variant letter="D" name="Watermark diamond with stars" usedOn="watermark only, without stars: footer, Kontakt booking">
+          <Variant letter="D" name="Watermark diamond with stars">
             <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-tint">
               <LogoDiamond className="absolute -right-6 -bottom-10 size-36 text-primary/10" />
               <Constellation className="absolute right-4 bottom-2 h-24 text-sun/70" />
             </div>
           </Variant>
-          <Variant letter="E" name="Real logo mark (diamond, stars, symbol)">
+          <Variant letter="E" name="Real logo mark (diamond, stars, symbol)" usedOn="Kontakt nameplate">
             <div className="flex items-center gap-3">
               <img src="/logo-mark.svg" alt="" className="size-12" />
               <span className="text-sm font-semibold text-ink">Ganna Shcherban</span>
@@ -235,26 +247,26 @@ export function KitBlocks() {
       </Category>
 
       <Category id="hover" questions={questions["hover"]} title="17 · Hover feedback" note="What happens when the mouse moves over a link or card. Hover the examples.">
-        <Variants>
+        <Variants wide>
           <Variant letter="A" name="Card turns white, icon fills">
             <a className="group flex w-full items-center gap-3 rounded-2xl bg-tint p-3 transition-colors hover:bg-background">
               <span className="flex size-10 items-center justify-center rounded-xl bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <MicroscopeIcon className="size-5" />
               </span>
-              <span className="font-semibold text-ink">Krebsvorsorge</span>
+              <span className="font-semibold text-ink">Vorsorge und Früherkennung</span>
             </a>
           </Variant>
-          <Variant letter="B" name="Lift + shadow" usedOn="service list (Startseite, Leistungen)">
-            <a className="block w-full rounded-2xl border p-4 font-semibold text-ink transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10">Krebsvorsorge</a>
+          <Variant letter="B" name="Lift + shadow + arrow" usedOn="service list (Startseite, Leistungen)">
+            <ServiceCard slug="krebsvorsorge" />
           </Variant>
           <Variant letter="C" name="Star appears">
             <a className="group inline-flex items-center gap-2 font-semibold text-ink">
-              <Sparkle className="size-4 scale-0 text-sun transition-transform group-hover:scale-100" /> Krebsvorsorge
+              <Sparkle className="size-4 scale-0 text-sun transition-transform group-hover:scale-100" /> Vorsorge und Früherkennung
             </a>
           </Variant>
           <Variant letter="D" name="Diamond underline">
             <a className="group relative inline-flex font-semibold text-ink">
-              Krebsvorsorge
+              Vorsorge und Früherkennung
               <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-primary transition-all group-hover:w-full" />
               <LogoDiamond className="absolute -bottom-2.5 left-0 size-2.5 text-primary opacity-0 transition-all group-hover:left-full group-hover:opacity-100" />
             </a>
@@ -266,22 +278,17 @@ export function KitBlocks() {
         id="header"
         questions={questions["header"]}
         title="18 · Header"
-        note="Current behaviour: always large, not sticky (it scrolls away with the page). The booking button shows a calendar icon, “Termin buchen” and the Doctolib logo; it is hidden on phones (in the menu instead), icon and logo are hidden on tablets."
+        note="Current behaviour: always large, not sticky (it scrolls away with the page). Below 640 px, booking is in the menu. The header hides the calendar at 768–1023 px and the Doctolib logo at 768–1279 px."
       >
         <p className="text-sm text-muted-foreground">See the header at the top of this page.</p>
       </Category>
 
       <Category id="buttons" questions={questions["buttons"]} title="19 · Buttons and links" note="Already in use; shown for completeness. Booking buttons come in three heights today: 36 px (header), 40 px (phone menu), 48 px (pages).">
         <div className="flex flex-wrap items-center gap-4 rounded-3xl border p-8">
-          <a className={buttonVariants({ size: "lg", className: "h-12 gap-2.5 px-6 text-base" })}>
-            <CalendarCheckIcon /> Termin buchen <DoctolibLogo className="h-[15px]" />
-          </a>
-          <a className={cn(buttonVariants({ size: "lg" }), "h-12 gap-2.5 bg-sun px-6 text-base text-ink hover:bg-sun/85")}>
-            <CalendarCheckIcon /> Termin buchen <DoctolibLogo color="ink" className="h-[15px]" />
-          </a>
+          <BookingButton />
           <a className={buttonVariants({ variant: "outline", size: "lg", className: "h-12 px-6 text-base" })}>Alle Leistungen</a>
           <a className="group inline-flex items-center gap-2 font-semibold text-primary">
-            Mehr erfahren <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+            Rundgang durch die Praxis <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
       </Category>
@@ -325,7 +332,7 @@ function TiltedPhoto({ tint, stars }: { tint: string; stars?: boolean }) {
   return (
     <div className="relative mx-auto w-36">
       <div className={cn("absolute -inset-2 -z-10 rotate-3 rounded-[1.75rem]", tint)} />
-      <Photo className="rounded-[1.5rem]" />
+      <Photo className="rounded-photo" />
       {stars && <SparkleCluster className="absolute -top-5 -right-6 size-14" />}
     </div>
   )

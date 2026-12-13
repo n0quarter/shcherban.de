@@ -4,16 +4,14 @@ import type { Question } from "~/components/ui-kit/feedback"
 
 export const questions: Record<string, Question[] | undefined> = {
   "colour-system": [
-    { id: "yellow-amount", question: "Yellow is about 10 % today (one button, links in the footer). Keep it, or use more?", options: ["Keep ~10 %", "A bit more", "Less"] },
-    { id: "long-text-colour", question: "Long texts use plain grey instead of our navy. Switch them to the brand colours?", options: ["Yes, navy text", "Keep grey"] },
+    { id: "yellow-amount", question: "Yellow highlights footer links, team details and the Kontakt nameplate. Keep this balance?", options: ["Keep as is", "A bit more", "Less"] },
   ],
   palette: [{ id: "warmth", question: "Overall feel of the site?", options: ["Cooler / clinical", "As now", "Warmer / personal"] }],
   typography: [
     { id: "heading-weight", question: "Headings are semi-bold today. Try another weight?", options: ["As now", "Bolder", "Lighter"] },
-    { id: "body-size", question: "Long texts are 16 px on service pages and 18 px on Praxisteam. One size everywhere?", options: ["16 px", "18 px", "Keep as is"] },
   ],
   diamond: [{ id: "where", question: "Where should the diamond appear?", options: ["Only small markers", "Markers + photo frames", "Signature element everywhere"] }],
-  star: [{ id: "signature", question: "The star is not used on the site yet. Make it a recurring signature?", options: ["Yes", "Only in 1–2 places", "No"] }],
+  star: [{ id: "signature", question: "Stars currently appear only in the logo. Make it a recurring signature?", options: ["Yes", "Only in 1–2 places", "No"] }],
   "title-accent": [{ id: "other-pages", question: "Use the chosen accent on other page titles too (e.g. Praxisteam, Leistungen)?", options: ["Yes", "Homepage only"] }],
   bullets: [{ id: "cv-rows", question: "Use CV-style rows (label + text, thin line between) for lists on service pages, like on Praxisteam?", options: ["Yes", "No, keep bullets"] }],
   "photo-frame": [
@@ -21,17 +19,17 @@ export const questions: Record<string, Question[] | undefined> = {
     { id: "captions", question: "Photo captions sit on the photo (Startseite) or below it (Praxis). One way?", options: ["On the photo", "Below the photo", "Keep as is"] },
   ],
   panel: [
-    { id: "blue-highlight", question: "The blue panel is used only for booking today. Allow one blue highlight per page (e.g. a quote)?", options: ["Yes", "Booking only"] },
+    { id: "blue-highlight", question: "The blue panel is used for the footer. Allow one blue highlight per page (e.g. a quote)?", options: ["Yes", "Footer only"] },
     { id: "notes", question: "Highlight notes like “Empfehlung” or “von den Kassen erstattet” on service pages as small pale-blue boxes?", options: ["Yes", "No"] },
   ],
-  background: [{ id: "where", question: "Where could a texture go?", options: ["Kontakt booking panel", "Footer", "Nowhere"] }],
+  background: [{ id: "where", question: "Where could a texture go?", options: ["Kontakt wall", "Footer", "Nowhere"] }],
   quote: [
     { id: "homepage", question: "Show one sentence from Ganna on the site?", options: ["End of the homepage", "On Praxisteam", "No"] },
     { id: "letter", question: "The long welcome letter sits in the homepage hero. Move it into its own “letter with signature” block further down?", options: ["Yes, own block", "Keep in the hero"] },
   ],
   "logo-ornament": [
     { id: "footer", question: "Put the logo's star constellation into the blue footer (next to the watermark diamond)?", options: ["Yes", "No"] },
-    { id: "real-mark", question: "Use the real logo mark (E) somewhere – e.g. scrolled header or footer?", options: ["Scrolled header", "Footer", "Nowhere"] },
+    { id: "real-mark", question: "Use the Kontakt logo mark (E) elsewhere?", options: ["Header", "Footer", "Nowhere"] },
   ],
   hover: [{ id: "intensity", question: "Hover effects should be…", options: ["Subtle", "Noticeable"] }],
   header: [

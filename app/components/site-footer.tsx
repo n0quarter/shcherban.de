@@ -38,7 +38,7 @@ export function SiteFooter() {
       <LogoDiamond className="absolute -right-24 -bottom-28 size-96 text-white/8 sm:-right-16 lg:size-[28rem]" />
       <div className="relative mx-auto grid max-w-6xl gap-x-12 gap-y-12 px-4 py-12 md:grid-cols-2 sm:py-14 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div className="md:col-span-2 lg:col-span-1">
-          <p className="text-sm font-bold tracking-wide uppercase">{practice.doctor}</p>
+          <p className="text-base font-normal">{practice.doctor}</p>
           <p className="mt-4 max-w-md text-4xl leading-tight font-medium text-balance sm:text-5xl">{siteName[lang]}</p>
           <p className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-lg">
             <Link to={localizedPath(lang, "/impressum/")} className="text-sun hover:underline">

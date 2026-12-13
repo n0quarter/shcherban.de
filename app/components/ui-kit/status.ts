@@ -5,50 +5,50 @@ export const categoryStatus: Record<string, CategoryStatus> = {
   "colour-system": {
     state: "partial",
     detail:
-      "The two brand colours, navy, pale blue and the button/link contrasts are live. Not everything follows the rules yet: long texts (service pages, Praxisteam, Impressum) use the plain grey of the text plugin, footer text is white at 80 %. The tonal scales are reference only.",
+      "The two brand colours, navy, pale blue and the button/link contrasts are live. Body text uses blue-grey #414B5B. Secondary footer text uses white at 80%. The tonal scales are reference only.",
   },
   palette: { state: "partial", detail: "A is the live palette. B–E are ideas." },
   typography: {
     state: "partial",
-    detail: "These are the main sizes in use. Not unified yet: long texts are 16 px grey on service pages but 18 px on Praxisteam; labels and the footer use a few extra sizes.",
+    detail: "These are the main sizes in use. Body copy is 18 px. Labels, captions and teasers use smaller sizes.",
   },
   diamond: {
     state: "partial",
-    detail: "Live as a small CSS diamond: blue in the service groups (A), yellow on Praxisteam (E), and as a faint watermark in the footer. B, C, D are ideas.",
+    detail: "E marks CV headings and backs team avatars. A sharp blue diamond marks lists. Larger diamonds appear on Kontakt and in the footer.",
   },
-  star: { state: "partial", detail: "A (single star) is live in the section dividers. B and D are approved for later; C is an idea." },
+  star: { state: "idea", detail: "Stars appear in the logo only. A, B and D are approved for occasional use." },
   eyebrow: {
     state: "idea",
-    detail: "Decided: no eyebrows on the site (the Kontakt label was removed). Only the footer keeps the small doctor's name above the practice name.",
+    detail: "No section eyebrows. The footer uses regular text. The Kontakt nameplate retains its uppercase practice label.",
   },
   "title-accent": { state: "partial", detail: "A is live on the Startseite headline. B, C, D are ideas." },
-  divider: { state: "partial", detail: "C (line with star) is live on Startseite and Praxisteam, A (space) on the other pages, E (thin line) on the Impressum. B and D are ideas." },
+  divider: { state: "partial", detail: "A separates page sections. E separates CV entries on Praxisteam." },
   bullets: {
     state: "partial",
-    detail: "B (small sharp blue diamond) is live on the 4 service pages that have lists (Krebsvorsorge, Impfungen, Mädchensprechstunde, Schwangerenbetreuung) and the Impressum. A, C, D, E are ideas.",
+    detail: "B (small sharp blue diamond) is live on Vorsorge und Früherkennung, Zusatzleistungen und Privatsprechstunde and Datenschutz. A, C, D, E are ideas.",
   },
   "icon-container": {
     state: "partial",
-    detail: "A is live everywhere (services, Kontakt cards, Kontakt hours). B, C, D, E are ideas.",
+    detail: "A is used on service cards. B, C, D, E are ideas.",
   },
   "photo-frame": {
     state: "partial",
-    detail: "Three frames are live: A (Startseite portrait), D (Praxis, Leistungen, Praxisteam – with three different corner radii) and E (team avatars). B, C and the deeper-blue versions of A (F–I) are ideas.",
+    detail: "Three frames are live: A (Startseite portrait), D (Praxis, Leistungen, Praxisteam and Kontakt, with 24 px corners) and E (team avatars). B, C and the deeper-blue versions of A (F–I) are ideas.",
   },
   panel: {
     state: "partial",
-    detail: "A, B and C are live; C on the footer and the Kontakt booking panel. D is an idea.",
+    detail: "A and B are used for cards, C for the footer and E for Kontakt. D is an idea.",
   },
   background: { state: "partial", detail: "Only A (plain colour blocks) is live. All textures are ideas." },
-  "section-title": { state: "partial", detail: "A is live on the Startseite sections. B–E are ideas." },
+  "section-title": { state: "partial", detail: "A links to the practice tour. The services heading stands alone. B–E are ideas." },
   quote: { state: "idea", detail: "No quotes on the site yet." },
   "logo-ornament": {
     state: "partial",
-    detail: "Only the faint watermark diamond (without stars) is live, in the footer and the Kontakt booking panel. Everything else is an idea; the full logo appears only in the header.",
+    detail: "E is used on Kontakt. The footer uses a diamond without stars (panel C).",
   },
   hover: {
     state: "partial",
-    detail: "B (lift + shadow) is live on the service list. Other small hovers are live too: photo zoom, arrow nudge, footer underline, blue nav text. A, C, D are ideas.",
+    detail: "B lifts service cards by 4 px and moves the arrow right. Reduced motion keeps the shadow only. Other small hovers are live too: photo zoom, arrow nudge, footer underline, blue nav text. A, C, D are ideas.",
   },
   header: { state: "live", detail: "Describes today's header on all pages: always large, not sticky." },
   buttons: { state: "live", detail: "All shown buttons and links are live." },

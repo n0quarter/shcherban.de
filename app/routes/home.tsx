@@ -4,7 +4,6 @@ import { Link } from "react-router"
 
 import { DoctolibLogo } from "~/components/doctolib-logo"
 import { PhotoGallery } from "~/components/photo-gallery"
-import { SectionDivider } from "~/components/section-divider"
 import { ServiceCards } from "~/components/service-cards"
 import { buttonVariants } from "~/components/ui/button"
 import { localizedPath, useLang, type Lang } from "~/lib/i18n"
@@ -66,14 +65,14 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-clip">
         <div className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-linear-to-b from-tint to-transparent" />
-        <div className="mx-auto grid max-w-6xl items-center gap-14 md:items-start px-4 pt-8 pb-14 md:grid-cols-[1.1fr_0.9fr] md:gap-10 lg:gap-14 lg:pt-12 lg:pb-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 md:items-start px-4 pt-8 pb-10 md:grid-cols-[1.1fr_0.9fr] md:gap-10 lg:gap-14 lg:pt-12">
           <div className="min-w-0">
             <h1 className="font-heading text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.05] font-semibold tracking-tight text-balance text-ink">
               {t.heading[0]}
               <span className="text-primary">{t.heading[1]}</span>
               {t.heading[2]}
             </h1>
-            <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted-foreground [&_strong]:font-semibold [&_strong]:text-ink">
+            <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-body [&_strong]:font-semibold [&_strong]:text-ink">
               <WelcomeLetter lang={lang} />
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -92,7 +91,7 @@ export default function Home() {
             <img
               src="/images/ganna-portrait.jpg"
               alt="Ganna Shcherban"
-              className="aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-xl shadow-primary/10"
+              className="aspect-[4/5] w-full rounded-photo object-cover object-top shadow-xl shadow-primary/10"
             />
             <div className="absolute -bottom-6 left-4 right-4 rounded-2xl border bg-background/95 p-4 shadow-lg backdrop-blur sm:left-auto sm:right-4 sm:w-72 lg:-right-6">
               <p className="font-heading text-lg font-semibold">{practice.doctor}</p>
@@ -102,18 +101,14 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionDivider />
-
       {/* Services */}
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16">
         <SectionHeading heading={t.servicesHeading} />
         <ServiceCards className="mt-12" />
       </section>
 
-      <SectionDivider />
-
       {/* Practice photos */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16">
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:pt-24">
         <SectionHeading heading={t.practiceHeading}>
           <MoreLink to={localizedPath(lang, "/praxis/")}>{t.practiceTour}</MoreLink>
         </SectionHeading>
@@ -156,7 +151,7 @@ function WelcomeLetter({ lang }: { lang: Lang }) {
         <p>My team and I offer the full range of outpatient gynaecological and antenatal care.</p>
         <p>
           For me, modern medicine means combining current scientific evidence with my clinical experience and
-          your personal preferences. I explain your results and discuss which treatment best suits your situation.
+          your personal preferences.
         </p>
         <p>
           My medical assistants, <strong>Jessica Richter</strong> and <strong>Sabine Lüdecke</strong>, are there
@@ -181,8 +176,7 @@ function WelcomeLetter({ lang }: { lang: Lang }) {
       <p>
         Moderne Medizin bedeutet für mich, aktuelle wissenschaftliche Erkenntnisse
         mit meiner ärztlichen Erfahrung und Ihren persönlichen Wünschen zu
-        verbinden. Ich erkläre Ihnen Ihre Befunde und bespreche mit Ihnen, welche
-        Behandlung zu Ihrer Situation passt.
+        verbinden.
       </p>
       <p>
         Meine medizinischen Fachangestellten <strong>Jessica Richter</strong> und{" "}

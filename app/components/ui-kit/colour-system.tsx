@@ -22,15 +22,14 @@ export function ColourSystem() {
           </Rule>
           <Rule title="60 · 30 · 10">
             About 60 % calm neutrals (white, pale tint), 30 % the main colour (blue: buttons, panels, links), 10 % accent (yellow:
-            one button, small marks). Too much yellow quickly looks loud.
+            footer links, small marks). Too much yellow quickly looks loud.
           </Rule>
           <Rule title="Tinted neutrals">
-            Headings and pale blocks are not plain grey/black but navy and pale blue – both mixed from the logo blue; the
-            footer is the logo blue itself. That keeps every neutral “in the family”. <b>Not yet everywhere:</b> long texts on service pages, Praxisteam
-            and Impressum still use the plain grey of the text plugin.
+            Navy headings and blue-grey body text share the cool tones of the logo blue.
+            Long articles use #414B5B on white.
           </Rule>
           <Rule title="Contrast for reading">
-            Text needs a contrast of at least 4.5 : 1 (WCAG AA). All text pairs below pass. Yellow on white is only 1.4 : 1 –
+            Text needs a contrast of at least 4.5 : 1 (WCAG AA). The live text pairs below pass. Yellow on white is only 1.4 : 1 –
             yellow is never used for text on white, only on navy/blue or as shapes.
           </Rule>
         </div>
@@ -55,11 +54,11 @@ export function ColourSystem() {
           <Contrast fg="text-ink" bg="bg-background" label="Navy on white" ratio={16.5} />
           <Contrast fg="text-primary" bg="bg-background" label="Blue on white (links)" ratio={7.0} />
           <Contrast fg="text-primary-foreground" bg="bg-primary" label="White on blue (buttons)" ratio={6.8} />
-          <Contrast fg="text-ink" bg="bg-sun" label="Navy on yellow (button)" ratio={11.5} />
+          <Contrast fg="text-ink" bg="bg-sun" label="Navy on yellow (avatar initials)" ratio={11.5} />
           <Contrast fg="text-sun" bg="bg-primary" label="Yellow on blue (footer links)" ratio={4.9} />
           <Contrast fg="text-white/80" bg="bg-primary" label="White 80 % on blue (footer text)" ratio={5.1} />
           <Contrast fg="text-muted-foreground" bg="bg-background" label="Grey-blue on white (small text)" ratio={6.0} />
-          <Contrast fg="text-neutral-700" bg="bg-background" label="Plain grey on white (long texts)" ratio={10.4} />
+          <Contrast fg="text-body" bg="bg-background" label="Blue-grey on white (body text)" ratio={8.8} />
           <Contrast fg="text-sun" bg="bg-background" label="Yellow on white – not for text" ratio={1.4} />
         </div>
       </Category>

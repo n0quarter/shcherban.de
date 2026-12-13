@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 export function LegalArticle({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <article className="diamond-bullets prose max-w-3xl prose-neutral prose-headings:font-heading prose-headings:font-semibold prose-headings:text-ink prose-a:text-primary prose-a:break-words prose-strong:text-ink">
+      <article className="diamond-bullets prose prose-lg max-w-3xl text-body prose-headings:font-heading prose-headings:font-semibold prose-headings:text-ink prose-a:text-primary prose-a:break-words prose-strong:text-ink">
         {children}
       </article>
     </div>

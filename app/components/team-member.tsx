@@ -26,7 +26,7 @@ export function TeamMember({
           <p className="mt-1 text-muted-foreground">{role}</p>
         </div>
       </div>
-      <p className="mt-6 leading-relaxed text-muted-foreground">{children}</p>
+      <p className="mt-6 text-lg leading-relaxed text-body">{children}</p>
     </article>
   )
 }

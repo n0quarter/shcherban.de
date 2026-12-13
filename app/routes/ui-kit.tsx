@@ -23,8 +23,8 @@ export default function UiKit() {
         <p className="text-sm font-semibold tracking-wide text-primary uppercase">Intern</p>
         <h1 className="mt-2 text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight font-semibold tracking-tight text-ink">UI-Kit</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Building blocks of the site. Pick one variant per category (e.g. “Eyebrow B, Divider C”) and they get used on every
-          page, so the site reads as one designed system.
+          Compare the components in use with proposed alternatives. Picks and comments are saved locally.
+          Changing a selection here leaves the public site unchanged.
         </p>
         <div className="mt-6 flex flex-wrap gap-4 text-sm text-ink">
           <span className="rounded-xl px-3 py-2 outline-3 outline-emerald-500">Green frame = live on the site today</span>
@@ -43,17 +43,16 @@ export default function UiKit() {
         <div className="space-y-6 rounded-3xl border p-8">
           <p className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.05] font-semibold tracking-tight text-ink">Page title (H1)</p>
           <p className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-[2.125rem]">Section title (H2)</p>
-          <p className="text-lg font-semibold text-ink">Card title (H3)</p>
+          <p className="text-lg font-semibold text-ink">Service card title (H2)</p>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">Lead text – a short introduction under a title, slightly larger and softer.</p>
-          <p className="max-w-xl text-base leading-relaxed text-neutral-700">Long text, service pages – 16 px, plain grey (text plugin).</p>
-          <p className="max-w-xl text-lg leading-relaxed text-neutral-700">Long text, Praxisteam – 18 px, plain grey.</p>
+          <p className="max-w-xl text-lg leading-relaxed text-body">Body text · 18 px · blue-grey #414B5B. Used for the welcome letter, team biographies, service descriptions and legal articles.</p>
           <p className="text-sm text-muted-foreground">Small text – captions, teasers, notes.</p>
         </div>
       </Category>
 
       <Category id="diamond" questions={questions["diamond"]} title="4 · The diamond" note="The logo shape. Used as marker, frame, background or icon base.">
         <Variants>
-          <Variant letter="A" name="Solid blue" usedOn="small markers in the service groups (Startseite, Leistungen)">
+          <Variant letter="A" name="Solid blue">
             <div className="flex items-end gap-4">
               <LogoDiamond className="size-16 text-primary" />
               <LogoDiamond className="size-10 text-primary" />
@@ -88,7 +87,7 @@ export default function UiKit() {
 
       <Category id="star" questions={questions["star"]} title="5 · The star" note="The yellow four-pointed star from the logo. Approved: A, B and D – used sparingly, as an accent.">
         <Variants>
-          <Variant letter="A" name="Single star" usedOn="section dividers (Startseite, Praxisteam)">
+          <Variant letter="A" name="Single star">
             <div className="flex items-end gap-4 text-sun">
               <Sparkle className="size-12" />
               <Sparkle className="size-7" />
@@ -113,7 +112,7 @@ export default function UiKit() {
         </Variants>
       </Category>
 
-      <Category id="eyebrow" questions={questions["eyebrow"]} title="6 · Eyebrow (small label above a title)" note="Small label above section titles. Decided: no eyebrows on the site.">
+      <Category id="eyebrow" questions={questions["eyebrow"]} title="6 · Eyebrow (small label above a title)" note="Small label above section titles. No eyebrows above section headings.">
         <Variants>
           <Variant letter="A" name="Pill with diamond">
             <p className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-sm text-muted-foreground">
@@ -171,15 +170,15 @@ export default function UiKit() {
         </Variants>
       </Category>
 
-      <Category id="divider" questions={questions["divider"]} title="8 · Divider between sections" note="C (line with star) separates the big sections on Startseite and Praxisteam; elsewhere space only; the Impressum uses thin lines.">
+      <Category id="divider" questions={questions["divider"]} title="8 · Divider between sections" note="Whitespace separates sections. Thin rules are reserved for structured rows such as the CV.">
         <Variants wide>
-          <Variant letter="A" name="Space only" usedOn="between sections on the other pages">
+          <Variant letter="A" name="Space only" usedOn="Startseite and Praxisteam sections">
             <div className="h-10" />
           </Variant>
           <Variant letter="B" name="Line with diamond">
             <Divider center={<LogoDiamond className="size-4 text-primary" />} />
           </Variant>
-          <Variant letter="C" name="Line with star" usedOn="Startseite, Praxisteam (between the big sections)">
+          <Variant letter="C" name="Line with star">
             <Divider center={<Sparkle className="size-5 text-sun" />} />
           </Variant>
           <Variant letter="D" name="Three diamonds">
@@ -189,17 +188,17 @@ export default function UiKit() {
               <LogoDiamond className="size-2.5 text-primary/30" />
             </div>
           </Variant>
-          <Variant letter="E" name="Thin line" usedOn="Impressum (between the legal parts)">
+          <Variant letter="E" name="Thin line" usedOn="Praxisteam CV rows">
             <hr className="w-full border-border" />
           </Variant>
         </Variants>
       </Category>
 
-      <Category id="bullets" questions={questions["bullets"]} title="9 · List bullets" note="For lists on the service pages (e.g. Krebsvorsorge). Only 4 service pages have lists today.">
+      <Category id="bullets" questions={questions["bullets"]} title="9 · List bullets" note="Service and privacy lists use the same small blue diamond.">
         <Variants>
           {[
             { letter: "A", name: "Grey dot (text plugin default)", bullet: <span className="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-400" /> },
-            { letter: "B", name: "Small sharp blue diamond", usedOn: "Krebsvorsorge, Impfungen, Mädchensprechstunde, Schwangerenbetreuung, Impressum", bullet: <span className="mt-2 size-1.5 shrink-0 rotate-45 bg-primary" /> },
+            { letter: "B", name: "Small sharp blue diamond", usedOn: "Vorsorge und Früherkennung, Zusatzleistungen und Privatsprechstunde, Datenschutz", bullet: <span className="mt-[0.72em] size-[0.36em] shrink-0 rotate-45 bg-primary" /> },
             { letter: "C", name: "Small yellow star", bullet: <Sparkle className="mt-1.5 size-2.5 text-sun" /> },
             { letter: "D", name: "Check", bullet: <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" /> },
             { letter: "E", name: "Blue dot (simplest change)", bullet: <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> },

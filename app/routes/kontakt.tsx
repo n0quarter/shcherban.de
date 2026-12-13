@@ -41,7 +41,7 @@ export default function Kontakt() {
               </PlateField>
             </div>
           </Plate>
-          <img src="/images/praxis-17.jpg" alt={t.photoAlt} loading="lazy" className="mt-3 aspect-[4/3] w-full rounded-[1.5rem] object-cover sm:mt-8 sm:aspect-[21/7]" />
+          <img src="/images/praxis-17.jpg" alt={t.photoAlt} loading="lazy" className="mt-3 aspect-[4/3] w-full rounded-photo object-cover sm:mt-8 sm:aspect-[21/7]" />
         </Wall>
       </div>
     </>

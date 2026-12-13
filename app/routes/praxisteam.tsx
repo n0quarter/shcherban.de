@@ -1,5 +1,4 @@
 import { PageHeader } from "~/components/page-header"
-import { SectionDivider } from "~/components/section-divider"
 import { TeamMember } from "~/components/team-member"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/components/ui/accordion"
 import { useLang, type Lang } from "~/lib/i18n"
@@ -53,19 +52,19 @@ export default function Praxisteam() {
         <img
           src="/images/praxis-10.jpg"
           alt={practice.doctor}
-          className="mx-auto aspect-[3/4] w-full max-w-sm rounded-[2rem] object-cover md:sticky md:top-8 md:max-w-none"
+          className="mx-auto aspect-[3/4] w-full max-w-sm rounded-photo object-cover md:sticky md:top-8 md:max-w-none"
         />
         <div className="min-w-0">
           <h2 className="text-2xl font-semibold tracking-tight text-balance text-ink sm:text-3xl lg:text-[2.125rem]">{practice.doctor}</h2>
           <p className="mt-2 text-lg text-primary">{t.doctorRole}</p>
-          <div className="prose prose-lg mt-8 max-w-none prose-neutral prose-strong:text-ink">
+          <div className="prose prose-lg mt-8 max-w-none text-body prose-strong:text-ink">
             {lang === "de" ? <IntroGerman /> : <IntroEnglish />}
           </div>
 
           <Accordion multiple className="mt-10">
             <AccordionItem>
               <AccordionTrigger className="px-6 py-5 text-lg font-semibold text-ink hover:no-underline">{t.readMore}</AccordionTrigger>
-              <AccordionContent hiddenUntilFound className="prose prose-lg max-w-none px-2 pb-6 prose-neutral">
+              <AccordionContent hiddenUntilFound className="prose prose-lg max-w-none px-2 pb-6 text-body">
                 {lang === "de" ? <MoreGerman /> : <MoreEnglish />}
               </AccordionContent>
             </AccordionItem>
@@ -79,10 +78,8 @@ export default function Praxisteam() {
         </div>
       </section>
 
-      <SectionDivider />
-
       {/* Medical assistants */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16">
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:pt-24">
         <h2 className="max-w-2xl text-2xl font-semibold tracking-tight text-balance text-ink sm:text-3xl lg:text-[2.125rem]">{t.assistantsHeading}</h2>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <TeamMember name="Jessica Richter" role={t.assistantRole}>

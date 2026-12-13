@@ -28,7 +28,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
             onClick={() => setOpenIndex(index)}
             aria-label={`${t.open}: ${photo.caption}`}
             className={cn(
-              "group relative cursor-zoom-in overflow-hidden rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
+              "group relative cursor-zoom-in overflow-hidden rounded-photo text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
               index === 0 && "col-span-2 md:row-span-2"
             )}
           >
@@ -78,7 +78,7 @@ export function PhotoLightbox({
           <>
             {/* The wrapper is as wide as the photo, so the arrows sit on the photo's edges. */}
             <div className="relative mx-auto w-fit">
-              <img src={current.src} alt={current.caption} className="max-h-[75vh] w-auto max-w-full rounded-3xl" />
+              <img src={current.src} alt={current.caption} className="max-h-[75vh] w-auto max-w-full rounded-photo" />
               <ArrowButton side="left" label={t.previous} onClick={() => step(-1)} />
               <ArrowButton side="right" label={t.next} onClick={() => step(1)} />
             </div>
