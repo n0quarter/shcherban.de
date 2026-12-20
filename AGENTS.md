@@ -35,8 +35,14 @@ Static website of a gynaecological practice in Berlin. Mostly edited by Claude C
 - Use Node.js 22 and pnpm 10.17.0. In Cloud, prepend `/workspace/tools/node_modules/.bin` to PATH if the pinned tools are installed there. Install dependencies with `pnpm install --frozen-lockfile`.
 - Keep updates to Ganna brief and in plain language. Focus on what changed and what she needs to review.
 - Offer a clear next step in Ganna’s language. After each preview, ask “Shall I publish this version?” so she can reply “yes” or describe more changes.
-- After each website change, reuse the project server or use the Cloud Start skill on port 3000. Check the affected German and English pages in a browser, including desktop and mobile layouts for visual changes. Open the changed page in this chat’s shared Cloud Desktop for Ganna to review.
+- After each website change, reuse the project server or use the Cloud Start skill on port 3000. Check the affected German and English pages in a browser, including desktop and mobile layouts for visual changes. Capture and inspect German desktop and mobile screenshots showing the change in context. Show both images directly in chat for review. Skip interactive preview links, Cloud Desktop and English screenshots unless requested.
 - Wait for Ganna to approve the current preview. Clear approval or a direct request to publish that version authorizes committing and pushing it to `origin/main` without another confirmation. If she requests revisions, show the revised preview and wait for approval again. Setup, edits, preview requests and questions alone do not authorize publishing.
 - Before pushing, fetch again and review all outgoing changes. Include only approved work. If upstream changes alter the reviewed result, show it again for approval. Run `pnpm typecheck && pnpm build` on the final revision. Stop if checks fail. Never force-push.
-- Monitor the Deploy to GitHub Pages run for the pushed commit and note its duration. Open the affected pages on https://shcherban.de/ and verify the actual approved change in both languages. If the previous version is still visible, retry while it updates. Report any unresolved issue plainly.
+- Monitor the Deploy to GitHub Pages run for the pushed commit and note its duration. Open the affected pages on https://shcherban.de/ and verify the actual approved change in both languages. Capture, inspect and share fresh German desktop and mobile screenshots from the live site. If the previous version is still visible, retry while it updates. Report any unresolved issue plainly.
 - Once verified, tell Ganna briefly what is live and link to the changed page. Offer further edits if needed, then wait for her next request.
+
+## Seasonal notices
+
+Ganna approved the single rounded banner in `app/components/holiday-notice.tsx` near the top of the home and contact pages. Keep the date emphasis, readable single column and equal space above and below. Adapt the artwork and bilingual text to each occasion. Use fir trees only for winter holidays.
+
+When asked to remove the notice, comment out the imports and both `<HolidayNotice />` placements in `app/routes/home.tsx` and `app/routes/kontakt.tsx`. Keep the component for reuse. Update the dates, message and decorations before reactivating it.

@@ -19,7 +19,7 @@ export function HolidayNotice() {
   return (
     <aside
       aria-labelledby="holiday-title"
-      className="mx-auto mt-6 max-w-6xl px-4"
+      className="mx-auto my-6 max-w-6xl px-4"
     >
       <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-b from-[#e7f2fc] to-[#f6faff] px-5 py-6 sm:px-10 sm:py-8 sm:text-center">
         {["left-0", "right-0 -scale-x-100"].map((side) => (
