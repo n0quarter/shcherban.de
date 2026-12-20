@@ -60,7 +60,7 @@ function German() {
         <br />
         E-Mail: <a href={`mailto:${practice.email}`}>{practice.email}</a>
         <br />
-        Telefon: <a href={practice.phoneHref}>{practice.phone}</a>
+        Telefon: {practice.phone}
       </p>
 
       <h2>Besuch dieser Website</h2>
@@ -205,7 +205,7 @@ function English() {
         <br />
         Email: <a href={`mailto:${practice.email}`}>{practice.email}</a>
         <br />
-        Phone: <a href={practice.phoneHref}>{practice.phone}</a>
+        Phone: {practice.phone}
       </p>
 
       <h2>Visiting this website</h2>

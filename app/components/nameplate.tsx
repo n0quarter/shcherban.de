@@ -119,11 +119,7 @@ export function ContactList() {
   return (
     <dl className="grid grid-cols-[4.25rem_1fr] gap-y-1.5">
       <dt className="text-muted-foreground">{t.phone}</dt>
-      <dd>
-        <a href={practice.phoneHref} className="font-semibold whitespace-nowrap hover:text-primary">
-          {practice.phone}
-        </a>
-      </dd>
+      <dd className="whitespace-nowrap">{practice.phone}</dd>
       <dt className="text-muted-foreground">{t.fax}</dt>
       <dd className="whitespace-nowrap">{practice.fax}</dd>
       <dt className="text-muted-foreground">{t.email}</dt>

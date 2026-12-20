@@ -17,6 +17,7 @@ Static website of a gynaecological practice in Berlin. Mostly edited by Claude C
 - `public/images/` – web-sized photos. `content/` – old texts as Markdown, reference only. `old-site/` – archive of the old site, local only and git-ignored (the repo is public).
 
 ## Rules
+- Display all telephone numbers, including emergency numbers, as plain text in both languages. Keep automatic phone detection disabled.
 - Every text change goes into both languages. German is the original; English is a translation.
 - Internal links always end with a slash (`/praxis/`) and go through `localizedPath(lang, ...)`.
 - Domain: `SITE_URL` in `app/lib/practice.ts` and `public/CNAME` must match.

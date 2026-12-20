@@ -80,7 +80,7 @@ export function SiteFooter() {
               </a>
             </p>
             <p>
-              Tel.: <a href={practice.phoneHref} className="hover:underline">{practice.phone}</a>
+              Tel.: {practice.phone}
               <br />
               Fax: {practice.fax}
               <br />

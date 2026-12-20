@@ -41,7 +41,7 @@ function German() {
 
       <h2>Kontakt</h2>
       <p>
-        Telefon: <a href={practice.phoneHref}>{practice.phone}</a>
+        Telefon: {practice.phone}
         <br />
         Fax: {practice.fax}
         <br />
@@ -117,7 +117,7 @@ function English() {
 
       <h2>Contact</h2>
       <p>
-        Phone: <a href={practice.phoneHref}>{practice.phone}</a>
+        Phone: {practice.phone}
         <br />
         Fax: {practice.fax}
         <br />

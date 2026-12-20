@@ -13,7 +13,6 @@ export const practice = {
   street: "Matthiasstraße 7",
   city: "10249 Berlin",
   phone: "030 421 08 675",
-  phoneHref: "tel:+493042108675",
   fax: "030 421 08 677",
   email: "info@shcherban.de",
   bookingUrl:

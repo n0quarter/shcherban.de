@@ -3,19 +3,8 @@ import { useLang } from "~/lib/i18n"
 
 export function HolidayNotice() {
   const de = useLang() === "de"
-  const emergency = (
-    <a className="font-bold underline underline-offset-4" href="tel:112">
-      112
-    </a>
-  )
-  const doctor = (
-    <a
-      className="font-bold whitespace-nowrap underline underline-offset-4"
-      href="tel:116117"
-    >
-      116 117
-    </a>
-  )
+  const emergency = "112"
+  const doctor = "116\u00a0117"
   return (
     <aside
       aria-labelledby="holiday-title"
@@ -103,7 +92,7 @@ export function HolidayNotice() {
               </>
             )}
           </div>
-          <div className="mt-4 text-[0.95rem] text-slate-700 [&_a]:text-primary [&_p]:inline [&_p]:after:content-['_']">
+          <div className="mt-4 text-[0.95rem] text-slate-700 [&_p]:inline [&_p]:after:content-['_']">
             {de ? (
               <>
                 <p>
