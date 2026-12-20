@@ -28,3 +28,12 @@ Static website of a gynaecological practice in Berlin. Mostly edited by Claude C
 - The dev server saves the owner's picks, comments and answers to `design/ui-kit-feedback.json` (`tooling/ui-kit-feedback.ts`). Read this file when asked to apply the UI-kit decisions.
 - Ids: elements are `<category>.<letter>` (e.g. `eyebrow.B`); a comment target without a letter means the whole category; answers are keyed `<category>:<question id>`. A comment's `quote` is the text the owner selected on the page.
 - Questions live in `app/components/ui-kit/questions.tsx`, the `live` / `partial` / `idea` status of every category in `app/components/ui-kit/status.ts` – update the status when decisions are applied.
+
+## Codex workflow
+
+- Work directly on `main` unless asked otherwise. Check Git status and fetch `origin/main` before editing. Fast-forward when safe and preserve local work.
+- Use Node.js 22 and pnpm 10.17.0. In Cloud, prepend `/workspace/tools/node_modules/.bin` to PATH if the pinned tools are installed there. Install dependencies with `pnpm install --frozen-lockfile`.
+- For previews, reuse the project server or use the Cloud Start skill to start it on port 3000. Show the site in the shared Cloud Desktop and verify `/` and `/en/` in a browser. Check desktop and mobile layouts after visual changes.
+- A direct request to publish the website (“publish”, “deploy”, “go live”, “veröffentlichen” or equivalent) means commit the requested changes and push to `origin/main`. Setup, edits, previews and questions about publishing do not authorize a release.
+- Before pushing, fetch again, review the diff and outgoing commits, and include only intended changes. Run `pnpm typecheck && pnpm build` on the final revision. Stop if checks fail. Never force-push.
+- After pushing, monitor the Deploy to GitHub Pages workflow for that commit. Verify the live website, share its URL and report any checks that could not be completed.
