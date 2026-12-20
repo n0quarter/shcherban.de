@@ -1,3 +1,4 @@
+import { HolidayNotice } from "~/components/holiday-notice"
 import { AddressBlock, BookingButton, ContactList, HoursList, Plate, PlateField, PlateHead, usePlateText, Wall, YellowBar } from "~/components/nameplate"
 import { PageHeader } from "~/components/page-header"
 import { useLang } from "~/lib/i18n"
@@ -19,6 +20,7 @@ export default function Kontakt() {
   return (
     <>
       <PageHeader title={title[lang]} />
+      <HolidayNotice />
       <div className="mx-auto max-w-6xl px-4">
         <Wall className="px-3 pt-6 pb-3 sm:px-8 sm:pt-8 sm:pb-8 lg:px-10 lg:pt-10">
           <Plate className="px-6 py-10 sm:px-10 sm:py-12">

@@ -1,3 +1,4 @@
+import { HolidayNotice } from "~/components/holiday-notice"
 import { ArrowRightIcon, CalendarCheckIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { Link } from "react-router"
@@ -62,6 +63,7 @@ export default function Home() {
 
   return (
     <>
+      <HolidayNotice />
       {/* Hero */}
       <section className="relative overflow-clip">
         <div className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-linear-to-b from-tint to-transparent" />
