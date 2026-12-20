@@ -7,6 +7,7 @@ React Router (prerendered to static HTML) + Tailwind 4 + shadcn/ui (Base UI), de
 ```bash
 pnpm install
 pnpm dev        # http://localhost:5173
+pnpm typecheck
 pnpm build      # static site in build/client
 ```
 

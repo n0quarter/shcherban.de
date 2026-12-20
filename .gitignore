@@ -14,3 +14,6 @@ old-site/
 
 # Local Claude Code files (worktrees, local settings, preview config)
 .claude/
+
+# UI-kit feedback from the owner: local only
+design/ui-kit-feedback.json
