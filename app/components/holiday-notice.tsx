@@ -21,18 +21,55 @@ export function HolidayNotice() {
       aria-labelledby="holiday-title"
       className="mx-auto mt-6 max-w-6xl px-4"
     >
-      <div className="rounded-2xl bg-muted p-5 sm:px-8 sm:py-6">
+      <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-b from-[#e7f2fc] to-[#f6faff] px-5 py-6 sm:px-10 sm:py-8 sm:text-center">
+        {["left-0", "right-0 -scale-x-100"].map((side) => (
+          <svg
+            key={side}
+            aria-hidden="true"
+            viewBox="0 0 165 320"
+            className={`absolute bottom-0 -z-10 hidden w-[14%] lg:block ${side}`}
+          >
+            <path fill="#dbeaf8" d="M0 245 Q70 260 165 320 H0Z" />
+            {[
+              [64, 266, 0.65],
+              [13, 295, 1.1],
+              [107, 316, 0.43],
+            ].map(([x, y, k]) => (
+              <g key={x} transform={`translate(${x} ${y}) scale(${k})`}>
+                <path
+                  fill="#c2dbf1"
+                  d="M-3 0v-30h6V0z M0-192l-32 69h14l-26 52h18l-30 52H56L26-71h18l-26-52h14Z"
+                />
+                <path fill="#afcee9" d="M0-192l32 69H18l26 52H26l30 52H0Z" />
+              </g>
+            ))}
+            {[
+              [36, 42],
+              [86, 100],
+              [120, 49],
+              [130, 184],
+              [54, 144],
+            ].map(([x, y]) => (
+              <path
+                key={x}
+                transform={`translate(${x} ${y})`}
+                fill={x === 86 ? "#e8b950" : "#97bcdf"}
+                d="M0-10Q1 0 8 0Q1 1 0 10Q-1 1-8 0Q-1 0 0-10"
+              />
+            ))}
+          </svg>
+        ))}
         <h2
           id="holiday-title"
-          className="flex items-center gap-3 text-xl font-bold text-primary sm:text-2xl"
+          className="flex items-center gap-3 text-xl font-bold text-balance text-primary sm:justify-center sm:text-2xl"
         >
           <Snowflake aria-hidden className="shrink-0" />
           {de
             ? "Unsere Sprechzeiten zum Jahreswechsel"
             : "Christmas and New Year opening hours"}
         </h2>
-        <div className="mt-4 grid gap-4 leading-relaxed md:grid-cols-2 md:gap-8">
-          <div className="space-y-2">
+        <div className="mx-auto mt-4 max-w-3xl leading-relaxed text-pretty sm:text-balance">
+          <div className="space-y-1 sm:text-lg">
             {de ? (
               <>
                 <p>
@@ -66,7 +103,7 @@ export function HolidayNotice() {
               </>
             )}
           </div>
-          <div className="space-y-2 border-t border-primary/20 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+          <div className="mt-4 text-[0.95rem] text-slate-700 [&_a]:text-primary [&_p]:inline [&_p]:after:content-['_']">
             {de ? (
               <>
                 <p>
@@ -100,11 +137,11 @@ export function HolidayNotice() {
             )}
           </div>
         </div>
-        <p className="mt-4 font-semibold text-primary">
+        <p className="mt-5 font-semibold text-balance text-primary">
           {de
             ? "Wir wünschen Ihnen allen frohe Weihnachten und einen guten Rutsch ins neue Jahr!"
             : "We wish you all a Merry Christmas and a Happy New Year!"}
-          <span className="mt-1 block font-medium">
+          <span className="mt-1 block font-normal italic">
             {de
               ? "Ihr Praxisteam Ganna Shcherban"
               : "Ganna Shcherban and the practice team"}
